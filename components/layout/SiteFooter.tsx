@@ -8,7 +8,7 @@ export function SiteFooter() {
     <footer className="wrap mt-(--spacing-section) border-t hairline pt-10 pb-8">
       <div className="grid-editorial gap-y-10">
         <div className="col-span-4 md:col-span-4 lg:col-span-6">
-          <a href={`mailto:${site.contact.email}`} className="text-lead link-draw font-medium tracking-tight">
+          <a href={`mailto:${site.contact.email}`} className="text-lead link-draw hit-area font-medium tracking-tight">
             {site.contact.email}
           </a>
         </div>
