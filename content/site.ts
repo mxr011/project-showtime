@@ -32,7 +32,10 @@ export const site = {
   contact: {
     email: "mosadi2327@gmail.com",
     /** Public profiles, e.g. { label: "Instagram", url: "https://instagram.com/handle" }. Empty = hidden. */
-    links: [] as { label: string; url: string }[],
+    links: [
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/marlon-mosadi-89329275/" },
+      { label: "Behance", url: "https://www.behance.net/marlonmosadi" },
+    ] as { label: string; url: string }[],
     /** Optional, e.g. "Available for freelance from March". Empty = hidden. */
     availability: "",
   },
