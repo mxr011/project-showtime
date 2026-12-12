@@ -34,7 +34,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${jetbrains.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Flags JS support before first paint so motion start-states never flash. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body id="top">
         <a href="#main" className="sr-only-focusable meta top-3 left-3 z-[60] bg-signal px-3 py-2 text-carbon">
           Skip to content

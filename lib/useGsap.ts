@@ -2,7 +2,15 @@
 
 import { useLayoutEffect, useEffect, type DependencyList, type RefObject } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { prefersReducedMotion } from "./motion";
+
+gsap.registerPlugin(ScrollTrigger);
+
+// Web fonts change text metrics after first layout; re-measure all triggers once they land.
+if (typeof window !== "undefined" && document.fonts) {
+  document.fonts.ready.then(() => ScrollTrigger.refresh());
+}
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 

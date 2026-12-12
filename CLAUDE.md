@@ -45,10 +45,11 @@ app/                     Routes (App Router). All statically generated.
   sitemap.ts robots.ts not-found.tsx
 components/
   layout/                SiteHeader, SiteFooter, ContactLinks
-  media/                 Media (single entry point), LazyVideo, EmbedPlayer
+  home/                  HomeHero (identity → reel → curtain sequence), FeaturedProjects
+  media/                 Media (single entry point), LazyVideo, EmbedPlayer, ShowreelPlayer + ShowreelControls
   project/               ProjectCard (+ Phase 3: ProjectGallery, CategoryFilter, ProjectDetail parts)
-  type/                  Heading, Meta
-  motion/                Reveal (+ Phase 2/5: PageTransition, text splits)
+  type/                  Heading, Meta, SplitText (server-rendered char/word split)
+  motion/                Reveal, SplitReveal (masked type reveal), ClipReveal (media wipe) (+ Phase 5: PageTransition)
 content/
   site.ts                All site-wide copy, nav, contact, showreel config
   projects/<slug>.json   One file per project
@@ -65,6 +66,7 @@ public/media/            Web-ready media ONLY (see Media requirements)
 
 - `lib/projects.ts` uses `fs`: import it only from Server Components / `generate*` functions. Client components import from `lib/content/types.ts`.
 - Invalid content throws during dev/build with a per-file list of problems.
+- Homepage sequence (desktop, motion allowed): 300svh hero with sticky stage; reel opens from a framed window (`clip-path`) to full-bleed, then the following content (one `-mt-[100svh]` curtain layer) slides over it while the reel recedes and its sound fades. Mobile/reduced motion: stacked, no scrubbing. Featured panels cycle three editorial layouts (`LAYOUTS` in FeaturedProjects).
 - Ordering: `order` (ascending, unique) drives homepage and archive. `featured: true` puts a project into the homepage Featured section.
 
 ## Design system
@@ -72,7 +74,7 @@ public/media/            Web-ready media ONLY (see Media requirements)
 **Palette** (Tailwind classes `bg-carbon`, `text-bone`, …): Carbon `#101010` (background) · Bone `#EAE8E2` (text) · Concrete `#747474` (secondary/meta) · **Signal `#D7FF00` (accent: sparingly: focus, selection, a single highlight per view)**. Derived: `line`, `line-strong` (hairlines), `surface` (media placeholders). Default Tailwind colours are removed on purpose.
 
 **Type**: Archivo (variable, with `wdth` axis) for expressive display + body; JetBrains Mono for metadata.
-- Scale tokens: `text-meta` · `text-small` · `text-body` · `text-lead` · `text-heading` · `text-display` · `text-mega` (fluid `clamp`).
+- Scale tokens: `text-meta` · `text-small` · `text-body` · `text-lead` · `text-statement` (intro/statements) · `text-heading` · `text-display` · `text-mega` (fluid `clamp`).
 - Utilities: `display-type` (800, expanded width), `condensed-type`, `meta` (mono, uppercase, tracked).
 - Components: `<Heading size="mega|display|heading|lead" as="h1…">`, `<Meta as tone>`. Pick `size` for look, `as` for outline.
 
@@ -90,6 +92,8 @@ public/media/            Web-ready media ONLY (see Media requirements)
 - One component per file, PascalCase, named exports. Props typed inline. No duplicated variants: extend with props.
 - All copy comes from `content/`, never hard-coded in components (except UI micro-labels).
 - Media always goes through `<Media>` (or `next/image` with explicit width/height or `fill` + sized parent), so there is never layout shift.
+- **Motion start-states**: an inline script adds `.js` to `<html>` before paint. Pre-hydration hidden states are CSS under `.js` + `prefers-reduced-motion: no-preference` (e.g. `[data-split-pending]`, `.hero-reel`), with a CSS fallback so content never stays hidden if JS fails. **Remove such CSS state before GSAP reads transforms** (GSAP otherwise absorbs the CSS offset as a permanent `y`), and prefer `fromTo` with explicit values.
+- Responsive/reduced-motion GSAP branches use `gsap.matchMedia()` inside `useGsap` and return `() => mm.revert()`. `useGsap` refreshes ScrollTrigger once web fonts load.
 - **GSAP**: only inside `useGsap(scopeRef, ({ reduced }) => …)`. If `reduced`, skip or jump to end state. Content must be visible without JS (animate *from* hidden at runtime, never ship hidden CSS). Use CSS transitions for simple hovers.
 - **A11y**: semantic landmarks, one `h1` per page, `aria-current` on nav, visible `:focus-visible` (Signal outline), external links announce "opens in a new tab", every video has `alt`, every embed has `title`, keyboard reachable controls.
 
@@ -112,6 +116,7 @@ Media types: `image {src, alt, width, height}` · `video {src, mobileSrc?, poste
 - **Video (loops/previews)**: H.264 MP4, no audio track, `+faststart`. Desktop ~1080p ≤ 4–6 Mbps; `mobileSrc` 720p ≤ 2 Mbps. Previews ≤ 10 s, aim < 3 MB. Showreel 1080p, aim < 15 MB, or external hosting.
   `ffmpeg -i in.mov -an -c:v libx264 -crf 23 -preset slow -vf "scale=-2:1080" -pix_fmt yuv420p -movflags +faststart out-1080.mp4`
 - **Films with sound / long pieces**: external hosting (Vimeo/Mux/Cloudflare/Bunny) via `embed` or https `video.src`.
+- **Testing video locally**: put generated clips in `public/media/**/_test-*` (git-ignored). `npm run validate` fails if `content/site.ts` points at `_test-*` media.
 - **Posters**: every video has one (JPG/WebP, same aspect, ≤ 300 KB). They are the LCP element and the reduced-motion fallback.
 - **Caching**: `/media/*` is cached 1 day (+7 days stale-while-revalidate), so a file replaced under the same name updates within a day. For an instant change, use a new filename (e.g. `thumb-v2.jpg`).
 - **Images**: source ≤ 2560px long edge, JPG/WebP/PNG; `next/image` serves AVIF/WebP + srcset. Keep any single file < 1 MB.
@@ -130,8 +135,8 @@ Media types: `image {src, alt, width, height}` · `video {src, mobileSrc?, poste
 ## Deployment
 
 - Repo: **https://github.com/mxr011/project-showtime** (public). Vercel: separate project **`project-showtime`** in the **MXR World** team (imported via the dashboard), Next.js preset, default build (`next build`).
-- Production URL: **https://project-showtime-two.vercel.app** (`project-showtime.vercel.app` belongs to someone else). Preview deployments sit behind Vercel Authentication (team default).
-- Env: `NEXT_PUBLIC_SITE_URL` (optional; otherwise `VERCEL_PROJECT_PRODUCTION_URL` is used for metadata/sitemap).
+- Production URL: **https://marlon-mosadi.vercel.app** (canonical, set as `PRODUCTION_URL` in `content/site.ts`; update both when the domain changes). `project-showtime-two.vercel.app` still resolves as a secondary alias. Preview deployments sit behind Vercel Authentication (team default).
+- Env: `NEXT_PUBLIC_SITE_URL` (optional override). Otherwise production uses `PRODUCTION_URL`, previews their own `VERCEL_URL`.
 - **`main` = production.** Vercel deploys every push to `main` to production automatically, so:
   - **Never commit or push directly to `main`.** All work happens on branches (`phase-2/...`, `content/<slug>`, `fix/...`).
   - Flow: branch → `npm run check && npm run build` → push branch → Vercel **preview** deployment → review → **merge to `main` only with explicit approval** (that merge *is* the production deploy).
@@ -141,7 +146,7 @@ Media types: `image {src, alt, width, height}` · `video {src, mobileSrc?, poste
 ## Phases
 
 1. Repository setup, architecture, design system: **done**
-2. Homepage + cinematic showreel (ShowreelPlayer, sound toggle, continuous reel→featured transition)
+2. Homepage + cinematic showreel: **done** (awaiting real reel file)
 3. Project archive + dynamic project pages (CategoryFilter, ProjectGallery, reveals, previews on hover)
 4. About, contact, navigation (experimental nav layer over accessible baseline)
 5. Animation, responsiveness, performance refinement (page transitions, Lighthouse pass)

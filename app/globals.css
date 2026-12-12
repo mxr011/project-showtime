@@ -39,6 +39,9 @@
   --text-heading: clamp(2rem, 1.2rem + 3.2vw, 4.5rem);
   --text-heading--line-height: 0.95;
   --text-heading--letter-spacing: -0.03em;
+  --text-statement: clamp(1.75rem, 1rem + 2.4vw, 3.5rem);   /* intro / statements */
+  --text-statement--line-height: 1.08;
+  --text-statement--letter-spacing: -0.02em;
   --text-display: clamp(3.25rem, 1rem + 9vw, 11rem);
   --text-display--line-height: 0.86;
   --text-display--letter-spacing: -0.045em;
@@ -208,5 +211,60 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* =============================================================================
+   TYPOGRAPHIC SPLIT (components/type/SplitText.tsx)
+   ========================================================================== */
+
+.split-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* room for descenders under tight display line-heights */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.split-unit {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Pre-hydration hidden state: only when JS is present and motion is allowed.
+   The fallback animation reveals the text if JS never takes over. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-split-pending] .split-unit {
+    transform: translateY(110%);
+    animation: split-fallback 0.01s linear 2.5s forwards;
+  }
+}
+
+@keyframes split-fallback {
+  to {
+    transform: none;
+  }
+}
+
+/* =============================================================================
+   HOME HERO (components/home/HomeHero.tsx)
+   Desktop + motion allowed: the reel starts as a framed window and opens to
+   full-bleed on scroll. Set here so there is no flash before hydration;
+   GSAP animates from exactly this value.
+   ========================================================================== */
+
+@media (width >= 48rem) and (prefers-reduced-motion: no-preference) {
+  .js .hero-reel {
+    clip-path: inset(14% 5% 40% 46%);
+  }
+}
+
+@keyframes sound-bar {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
   }
 }

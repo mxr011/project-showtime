@@ -27,3 +27,6 @@ media-source/
 *.aep
 *.prproj
 *.psd
+
+# local test media (generated, never committed)
+public/media/**/_test-*

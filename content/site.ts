@@ -63,8 +63,16 @@ export const site = {
   } satisfies VideoMedia,
 } as const;
 
+/** Canonical public address. Update when the production domain changes. */
+export const PRODUCTION_URL = "https://marlon-mosadi.vercel.app";
+
+/**
+ * Absolute base URL for metadata, sitemap and robots.
+ * Override → production canonical → this preview deployment → local dev.
+ */
 export function siteUrl(): string {
   if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  if (process.env.VERCEL_ENV === "production") return PRODUCTION_URL;
+  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
   return "http://localhost:3000";
 }
