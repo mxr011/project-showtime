@@ -19,6 +19,32 @@ type Props = {
 
 const MOBILE_QUERY = "(max-width: 47.99rem)";
 
+/** Data saver on, or a 2G-class connection: show the poster and let the visitor start playback. */
+function prefersLessData() {
+  const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  return !!c && (c.saveData === true || /(^|-)2g$/.test(c.effectiveType ?? ""));
+}
+
+/** Run after the page has loaded and the main thread is idle, so the poster (LCP) paints first. */
+function afterLoadIdle(fn: () => void) {
+  let cancelled = false;
+  let idleId: number | undefined;
+  let timer: number | undefined;
+  const run = () => {
+    if (cancelled) return;
+    if (typeof window.requestIdleCallback === "function") idleId = window.requestIdleCallback(() => !cancelled && fn(), { timeout: 1200 });
+    else timer = window.setTimeout(() => !cancelled && fn(), 200);
+  };
+  if (document.readyState === "complete") run();
+  else window.addEventListener("load", run, { once: true });
+  return () => {
+    cancelled = true;
+    window.removeEventListener("load", run);
+    if (idleId !== undefined) window.cancelIdleCallback(idleId);
+    if (timer !== undefined) window.clearTimeout(timer);
+  };
+}
+
 /** Posters go through the image optimiser (AVIF/WebP, capped size) instead of the raw file. */
 function posterUrl(media: VideoMedia) {
   if (!media.poster || media.poster.endsWith(".svg")) return media.poster;
@@ -29,10 +55,12 @@ function posterUrl(media: VideoMedia) {
 /**
  * Performance-first video:
  * – poster renders immediately (no layout shift: aspect ratio from width/height)
- * – source attaches only when near the viewport (or at once if `priority`)
+ * – source attaches only when near the viewport (`priority`: right after page load,
+ *   once the main thread is idle, so it never competes with the poster)
  * – mobile viewports get `mobileSrc` when provided
  * – plays only while visible, pauses off-screen and when the tab is hidden
- * – reduced motion: no autoplay, poster stays
+ * – reduced motion or data saver / 2G: no autoplay and nothing preloaded; poster stays
+ *   until the visitor presses play
  * – films (with sound, controls) never preload more than metadata until played
  */
 export function LazyVideo({ media, className = "", priority = false, autoPlay = true, onReady }: Props) {
@@ -46,9 +74,11 @@ export function LazyVideo({ media, className = "", priority = false, autoPlay = 
     const el = ref.current;
     if (!el || !media.src) return;
     const cleanups: (() => void)[] = [];
+    const willAutoplay =
+      autoPlay && media.mode !== "film" && !window.matchMedia(REDUCED_MOTION_QUERY).matches && !prefersLessData();
 
     const startPlayback = () => {
-      if (!autoPlay || media.mode === "film" || window.matchMedia(REDUCED_MOTION_QUERY).matches) return;
+      if (!willAutoplay) return;
       const io = new IntersectionObserver(
         ([entry]) => (entry.isIntersecting ? el.play().catch(() => {}) : el.pause()),
         { threshold: 0.15 },
@@ -60,12 +90,14 @@ export function LazyVideo({ media, className = "", priority = false, autoPlay = 
     };
 
     const attach = () => {
+      // Nothing beyond metadata downloads unless the video is about to play.
+      el.preload = media.mode === "film" ? "metadata" : willAutoplay ? "auto" : "none";
       el.src = media.mobileSrc && window.matchMedia(MOBILE_QUERY).matches ? media.mobileSrc : media.src;
       onReady?.(el);
       startPlayback();
     };
 
-    if (priority) attach();
+    if (priority) cleanups.push(afterLoadIdle(attach));
     else {
       const io = new IntersectionObserver(
         (entries) => {
@@ -98,7 +130,7 @@ export function LazyVideo({ media, className = "", priority = false, autoPlay = 
       loop={!isFilm}
       playsInline
       controls={isFilm}
-      preload={isFilm ? "metadata" : priority ? "auto" : "none"}
+      preload={isFilm ? "metadata" : "none"}
       aria-label={media.alt}
     />
   );

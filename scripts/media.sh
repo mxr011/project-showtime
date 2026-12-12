@@ -5,6 +5,8 @@
 #   scripts/media.sh film      <in> <out.mp4>                    film with sound; long edge ≤ 1920 landscape,
 #                                                                 ≤ 1280 portrait/square (CRF=23)
 #   scripts/media.sh loop      <in> <out.mp4> [start] [dur]      silent loop, long edge ≤ 1280 (CRF=28)
+#   scripts/media.sh mobile    <in> <out.mp4>                    phone variant (mobileSrc): long edge ≤ 960 (CRF=28),
+#                                                                 keeps sound if the source has it
 #   scripts/media.sh still     <in> <out.jpg> [time]             poster/still, long edge ≤ 1920
 #   scripts/media.sh composite <out-base> <dur> <in>...          16:9 Carbon canvas with N clips side by side
 #                                                                 → <out-base>.mp4 (silent loop) + <out-base>.jpg
@@ -30,6 +32,11 @@ case "$cmd" in
   loop)
     ff -ss "${3:-0}" -i "$1" ${4:+-t "$4"} -vf "$(fit "${MAXEDGE:-1280}"),format=yuv420p" \
       -an -c:v libx264 -preset slow -crf "${CRF:-28}" -profile:v high -movflags +faststart "$2"
+    ;;
+  mobile)
+    if ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$1" | grep -q .; then audio=(-c:a aac -b:a 96k -ac 2); else audio=(-an); fi
+    ff -i "$1" -vf "$(fit "${MAXEDGE:-960}"),format=yuv420p" \
+      "${audio[@]}" -dn -write_tmcd 0 -c:v libx264 -preset slow -crf "${CRF:-28}" -maxrate 1200k -bufsize 2400k -profile:v high -movflags +faststart "$2"
     ;;
   still)
     ff -ss "${3:-1}" -i "$1" -frames:v 1 -vf "$(fit "${MAXEDGE:-1920}")" -q:v 3 "$2"
@@ -57,6 +64,6 @@ case "$cmd" in
       -of default=nw=1 "$1" | paste -sd' ' -
     ;;
   *)
-    sed -n '2,14p' "$0"; exit 1
+    sed -n '2,16p' "$0"; exit 1
     ;;
 esac

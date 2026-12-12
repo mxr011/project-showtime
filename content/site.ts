@@ -56,7 +56,7 @@ export const site = {
   showreel: {
     type: "video",
     src: "/media/showreel/showreel-1080.mp4",
-    mobileSrc: "/media/showreel/showreel-720.mp4",
+    mobileSrc: "/media/showreel/showreel-540.mp4",
     poster: "/media/showreel/showreel-poster.jpg",
     alt: "Showreel: a montage of selected motion design and animation work",
     width: 1920,
