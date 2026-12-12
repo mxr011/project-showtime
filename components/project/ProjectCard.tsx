@@ -25,9 +25,10 @@ export function ProjectCard({
         <CardMedia thumbnail={project.thumbnail} preview={project.preview} sizes={sizes} priority={priority} ratio="16 / 9" />
       </div>
       <div className="mt-3 flex items-baseline justify-between gap-4">
-        <h3 className="text-lead font-semibold tracking-tight text-balance transition-transform duration-(--duration-base) ease-(--ease-out-expo) group-hover:translate-x-2">
+        {/* h2: cards sit directly under the archive h1 */}
+        <h2 className="text-lead font-semibold tracking-tight text-balance transition-transform duration-(--duration-base) ease-(--ease-out-expo) group-hover:translate-x-2">
           {project.title}
-        </h3>
+        </h2>
         <Meta className="shrink-0">
           {index !== undefined && <span className="mr-3">{String(index + 1).padStart(2, "0")}</span>}
           {project.year}
