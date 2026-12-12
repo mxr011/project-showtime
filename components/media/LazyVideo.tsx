@@ -90,8 +90,9 @@ export function LazyVideo({ media, className = "", priority = false, autoPlay = 
     };
 
     const attach = () => {
-      // Nothing beyond metadata downloads unless the video is about to play.
-      el.preload = media.mode === "film" ? "metadata" : willAutoplay ? "auto" : "none";
+      // Only an above-the-fold autoplaying video buffers ahead; other loops load when play()
+      // starts them on screen, films load metadata only.
+      el.preload = media.mode === "film" ? "metadata" : priority && willAutoplay ? "auto" : "none";
       el.src = media.mobileSrc && window.matchMedia(MOBILE_QUERY).matches ? media.mobileSrc : media.src;
       onReady?.(el);
       startPlayback();
