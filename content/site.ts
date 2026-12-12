@@ -25,7 +25,7 @@ export const site = {
   about: {
     lead: "I’m Marlon Mosadi, a motion designer, animator and video editor. I make type, image and edit move with intent.",
     body: [
-      "I work with agencies including Ogilvy and Boomtown on campaigns for brands such as Vodacom, KFC, Tanqueray and Wimpy: commercials, in-store screens and the social feeds where most people actually watch.",
+      "I’ve worked with agencies including Ogilvy, VML and Boomtown on campaigns for brands such as Vodacom, KFC, Tanqueray and Wimpy: commercials, in-store screens and the social feeds where most people actually watch.",
       "Most of the work is built for motion first: kinetic type, product moments that land on the beat, app walkthroughs and numbers that read at a glance. Some of it is led by the edit, like the film for Vodacom’s brand manifesto launch.",
     ],
     services: ["Motion Design", "Animation", "Video Editing", "Kinetic Typography", "Social & Digital Content", "UI & Data Motion"],
