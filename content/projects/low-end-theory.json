@@ -1,0 +1,51 @@
+{
+  "slug": "low-end-theory",
+  "title": "Low End Theory",
+  "category": "music",
+  "year": 2025,
+  "summary": "Placeholder entry. Replace with the real project summary.",
+  "description": [
+    "Placeholder description. This entry exists to exercise the project template, archive and routing during development.",
+    "Replace with the brief, the idea and the craft behind the piece in Phase 6."
+  ],
+  "role": [
+    "Music Visuals",
+    "Art Direction"
+  ],
+  "featured": true,
+  "order": 30,
+  "thumbnail": {
+    "type": "image",
+    "src": "/media/projects/low-end-theory/thumb.svg",
+    "alt": "Low End Theory: thumbnail",
+    "width": 1600,
+    "height": 1000
+  },
+  "hero": {
+    "type": "image",
+    "src": "/media/projects/low-end-theory/hero.svg",
+    "alt": "Low End Theory: key frame",
+    "width": 1920,
+    "height": 1080
+  },
+  "gallery": [
+    {
+      "type": "image",
+      "src": "/media/projects/low-end-theory/still-01.svg",
+      "alt": "Low End Theory: still 01",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "type": "image",
+      "src": "/media/projects/low-end-theory/still-02.svg",
+      "alt": "Low End Theory: still 02",
+      "width": 1080,
+      "height": 1350,
+      "caption": "Portrait cut-down"
+    }
+  ],
+  "tags": [
+    "placeholder"
+  ]
+}

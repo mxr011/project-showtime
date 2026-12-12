@@ -1,0 +1,29 @@
+# deps / build
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# env
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Large source media never lives in git. Masters / originals go here locally
+# (or on external storage) and are exported to compressed web versions in public/media.
+media-source/
+*.mov
+*.prores
+*.mxf
+*.aep
+*.prproj
+*.psd

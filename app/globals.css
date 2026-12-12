@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+/* =============================================================================
+   PROJECT SHOWTIME: DESIGN TOKENS
+   Single source of truth for colour, type, spacing, breakpoints and motion.
+   JS-side motion tokens mirror these in lib/motion.ts; keep them in sync.
+   Changing tokens = changing the design system → needs explicit approval.
+   ========================================================================== */
+
+@theme {
+  /* --- Colour ------------------------------------------------------------ */
+  --color-*: initial;
+  --color-carbon: #101010;
+  --color-bone: #eae8e2;
+  --color-concrete: #747474;
+  --color-signal: #d7ff00; /* accent: use sparingly */
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  /* derived, for hairlines and surfaces only */
+  --color-line: rgb(234 232 226 / 0.14);
+  --color-line-strong: rgb(234 232 226 / 0.32);
+  --color-surface: #171717;
+
+  /* --- Type families (variables set by next/font in app/layout.tsx) ------ */
+  --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* --- Type scale (fluid) ------------------------------------------------- */
+  --text-meta: 0.6875rem;               /* mono metadata, 11px */
+  --text-meta--line-height: 1.4;
+  --text-meta--letter-spacing: 0.08em;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.5;
+  --text-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --text-body--line-height: 1.55;
+  --text-lead: clamp(1.25rem, 1rem + 1vw, 2rem);
+  --text-lead--line-height: 1.25;
+  --text-heading: clamp(2rem, 1.2rem + 3.2vw, 4.5rem);
+  --text-heading--line-height: 0.95;
+  --text-heading--letter-spacing: -0.03em;
+  --text-display: clamp(3.25rem, 1rem + 9vw, 11rem);
+  --text-display--line-height: 0.86;
+  --text-display--letter-spacing: -0.045em;
+  --text-mega: clamp(4.5rem, 0.5rem + 17vw, 22rem);
+  --text-mega--line-height: 0.8;
+  --text-mega--letter-spacing: -0.055em;
+
+  /* --- Spacing ------------------------------------------------------------ */
+  /* Tailwind's 0.25rem base scale stays; these are the editorial rhythm tokens */
+  --spacing-gutter: clamp(1rem, 0.6rem + 1.8vw, 2.5rem);
+  --spacing-section: clamp(6rem, 3rem + 10vw, 14rem);
+  --spacing-header: 4.5rem;
+
+  /* --- Breakpoints -------------------------------------------------------- */
+  /* mobile < 48rem ≤ tablet < 64rem ≤ desktop; xl/2xl for large screens */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+  --breakpoint-3xl: 120rem;
+
+  /* --- Motion ------------------------------------------------------------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);     /* GSAP: expo.out */
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1); /* GSAP: power4.inOut */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);     /* GSAP: power3.out */
+  --duration-fast: 200ms;
+  --duration-base: 450ms;
+  --duration-slow: 900ms;
+  --duration-cinematic: 1400ms;
+}
+
+/* =============================================================================
+   BASE
+   ========================================================================== */
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --header-h: var(--spacing-header);
+  }
+
+  html {
+    background: var(--color-carbon);
+    color: var(--color-bone);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    min-height: 100svh;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-carbon);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+
+  img,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+/* =============================================================================
+   COMPONENT PRIMITIVES (shared, low-level, no layout opinion)
+   ========================================================================== */
+
+@utility wrap {
+  width: 100%;
+  padding-inline: var(--spacing-gutter);
+  margin-inline: auto;
+  max-width: 120rem;
+}
+
+/* 12-column editorial grid. Children place themselves with col-span / col-start. */
+@utility grid-editorial {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--spacing-gutter);
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+/* Mono metadata label: the "restrained" voice of the system */
+@utility meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+  letter-spacing: var(--text-meta--letter-spacing);
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+/* Expressive display type: width axis is part of the typographic voice */
+@utility display-type {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-variation-settings: "wdth" 112;
+}
+
+@utility condensed-type {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 70%;
+  font-variation-settings: "wdth" 70;
+}
+
+@utility hairline {
+  border-color: var(--color-line);
+}
+
+/* Underline that draws in on hover/focus (CSS-only interaction) */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--duration-base) var(--ease-out-expo);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+@utility sr-only-focusable {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  &:focus {
+    position: fixed;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+}
+
+/* =============================================================================
+   REDUCED MOTION: global safety net. GSAP code also checks lib/motion.ts.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

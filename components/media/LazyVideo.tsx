@@ -1,0 +1,93 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import type { VideoMedia } from "@/lib/content/types";
+import { REDUCED_MOTION_QUERY } from "@/lib/motion";
+
+type Props = {
+  media: VideoMedia;
+  className?: string;
+  /** load immediately (above the fold), otherwise load when near the viewport */
+  priority?: boolean;
+  /** autoplay muted loop when visible; ignored under reduced motion */
+  autoPlay?: boolean;
+  /** exposes the element once its source is attached (e.g. showreel sound control) */
+  onReady?: (el: HTMLVideoElement) => void;
+};
+
+const MOBILE_QUERY = "(max-width: 47.99rem)";
+
+/**
+ * Performance-first video:
+ * – poster renders immediately (no layout shift: aspect ratio from width/height)
+ * – source attaches only when near the viewport (or at once if `priority`)
+ * – mobile viewports get `mobileSrc` when provided
+ * – plays only while visible, pauses off-screen and when the tab is hidden
+ * – reduced motion: no autoplay, poster stays
+ */
+export function LazyVideo({ media, className = "", priority = false, autoPlay = true, onReady }: Props) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !media.src) return;
+    const cleanups: (() => void)[] = [];
+
+    const startPlayback = () => {
+      if (!autoPlay || media.mode === "film" || window.matchMedia(REDUCED_MOTION_QUERY).matches) return;
+      const io = new IntersectionObserver(
+        ([entry]) => (entry.isIntersecting ? el.play().catch(() => {}) : el.pause()),
+        { threshold: 0.15 },
+      );
+      io.observe(el);
+      const onVis = () => document.hidden && el.pause();
+      document.addEventListener("visibilitychange", onVis);
+      cleanups.push(() => io.disconnect(), () => document.removeEventListener("visibilitychange", onVis));
+    };
+
+    const attach = () => {
+      el.src = media.mobileSrc && window.matchMedia(MOBILE_QUERY).matches ? media.mobileSrc : media.src;
+      onReady?.(el);
+      startPlayback();
+    };
+
+    if (priority) attach();
+    else {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            io.disconnect();
+            attach();
+          }
+        },
+        { rootMargin: "50% 0px" },
+      );
+      io.observe(el);
+      cleanups.push(() => io.disconnect());
+    }
+
+    return () => {
+      cleanups.forEach((fn) => fn());
+      el.pause();
+    };
+  }, [media.src, media.mobileSrc, media.mode, priority, autoPlay, onReady]);
+
+  const isFilm = media.mode === "film";
+
+  return (
+    <video
+      ref={ref}
+      className={`h-full w-full object-cover ${className}`}
+      style={{ aspectRatio: `${media.width} / ${media.height}` }}
+      poster={media.poster}
+      width={media.width}
+      height={media.height}
+      muted={!isFilm}
+      loop={!isFilm}
+      playsInline
+      controls={isFilm}
+      preload={priority ? "auto" : "none"}
+      aria-label={media.alt}
+    />
+  );
+}

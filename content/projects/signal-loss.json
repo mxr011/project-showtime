@@ -1,0 +1,62 @@
+{
+  "slug": "signal-loss",
+  "title": "Signal Loss",
+  "category": "motion-design",
+  "year": 2026,
+  "summary": "Placeholder entry. Replace with the real project summary.",
+  "description": [
+    "Placeholder description. This entry exists to exercise the project template, archive and routing during development.",
+    "Replace with the brief, the idea and the craft behind the piece in Phase 6."
+  ],
+  "role": [
+    "Direction",
+    "Motion Design"
+  ],
+  "client": "TODO Client",
+  "credits": [
+    {
+      "role": "Direction",
+      "name": "Marlon Mosadi"
+    },
+    {
+      "role": "Sound",
+      "name": "TODO"
+    }
+  ],
+  "featured": true,
+  "order": 10,
+  "thumbnail": {
+    "type": "image",
+    "src": "/media/projects/signal-loss/thumb.svg",
+    "alt": "Signal Loss: thumbnail",
+    "width": 1600,
+    "height": 1000
+  },
+  "hero": {
+    "type": "image",
+    "src": "/media/projects/signal-loss/hero.svg",
+    "alt": "Signal Loss: key frame",
+    "width": 1920,
+    "height": 1080
+  },
+  "gallery": [
+    {
+      "type": "image",
+      "src": "/media/projects/signal-loss/still-01.svg",
+      "alt": "Signal Loss: still 01",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "type": "image",
+      "src": "/media/projects/signal-loss/still-02.svg",
+      "alt": "Signal Loss: still 02",
+      "width": 1080,
+      "height": 1350,
+      "caption": "Portrait cut-down"
+    }
+  ],
+  "tags": [
+    "placeholder"
+  ]
+}

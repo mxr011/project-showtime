@@ -1,0 +1,62 @@
+{
+  "slug": "night-shift",
+  "title": "Night Shift",
+  "category": "commercial",
+  "year": 2025,
+  "summary": "Placeholder entry. Replace with the real project summary.",
+  "description": [
+    "Placeholder description. This entry exists to exercise the project template, archive and routing during development.",
+    "Replace with the brief, the idea and the craft behind the piece in Phase 6."
+  ],
+  "role": [
+    "Motion Design",
+    "Animation"
+  ],
+  "client": "TODO Client",
+  "credits": [
+    {
+      "role": "Direction",
+      "name": "Marlon Mosadi"
+    },
+    {
+      "role": "Sound",
+      "name": "TODO"
+    }
+  ],
+  "featured": true,
+  "order": 20,
+  "thumbnail": {
+    "type": "image",
+    "src": "/media/projects/night-shift/thumb.svg",
+    "alt": "Night Shift: thumbnail",
+    "width": 1600,
+    "height": 1000
+  },
+  "hero": {
+    "type": "image",
+    "src": "/media/projects/night-shift/hero.svg",
+    "alt": "Night Shift: key frame",
+    "width": 1920,
+    "height": 1080
+  },
+  "gallery": [
+    {
+      "type": "image",
+      "src": "/media/projects/night-shift/still-01.svg",
+      "alt": "Night Shift: still 01",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "type": "image",
+      "src": "/media/projects/night-shift/still-02.svg",
+      "alt": "Night Shift: still 02",
+      "width": 1080,
+      "height": 1350,
+      "caption": "Portrait cut-down"
+    }
+  ],
+  "tags": [
+    "placeholder"
+  ]
+}

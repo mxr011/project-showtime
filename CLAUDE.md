@@ -1,0 +1,143 @@
+# Project Showtime — CLAUDE.md
+
+Personal motion design portfolio for Marlon Mosadi. An immersive digital exhibition, not a template.
+**Core philosophy: Motion is the medium. Expression is the identity.** The work is always the focal point.
+
+## Operating rules (non-negotiable)
+
+- **Never deploy without explicit approval.** No `vercel --prod`, no pushing to a production branch, unasked.
+- **Never touch MXR World** (`../MXR World`, its repo or its Vercel project). This is a separate repo (`project-showtime`) and a separate Vercel project.
+- **Do not change the design system** (tokens in `app/globals.css` `@theme`, `lib/motion.ts`, shared components) without explicit approval.
+- **Do not redesign existing components when adding content.** Content changes = JSON + media only.
+- **Do not delete existing projects or media.** To hide a project, set `"draft": true`.
+- **No new dependencies** without a clear reason. No database, auth, CMS or backend in v1.
+- Build in phases (see bottom). Before a phase: explain the approach. After: test, report done / outstanding / next.
+
+## Stack
+
+Next.js 16 (App Router, Turbopack, all routes static) · React 19 · TypeScript (strict) · Tailwind CSS 4 (CSS-first `@theme`) · GSAP 3 (incl. ScrollTrigger) · GitHub · Vercel.
+Next 16 notes: `params` is a Promise (`PageProps<"/route/[x]">` helper, run `npx next typegen` after adding routes); `next lint` is gone, so use ESLint CLI; `images.qualities` is restricted to `[60, 75, 90]`.
+
+## Commands
+
+| Command | What |
+|---|---|
+| `npm run dev` | Dev server (localhost:3000) |
+| `npm run validate` | Validate all project JSON and check every referenced asset exists |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run lint` | ESLint (next core-web-vitals + typescript) |
+| `npm run check` | validate + typecheck + lint: **run before every commit** |
+| `npm run build` | Production build (also fails on invalid content) |
+| `npm run start` | Serve the production build |
+
+`.claude/launch.json` defines `dev` (port 3100) and `prod` (port 3101) preview servers.
+
+## Architecture
+
+```
+app/                     Routes (App Router). All statically generated.
+  layout.tsx             Fonts, metadata, header/footer, skip link
+  globals.css            DESIGN TOKENS (@theme) + base + shared utilities
+  page.tsx               /            homepage (identity → showreel → intro → featured → archive → about → contact)
+  work/page.tsx          /work        archive
+  projects/[slug]/       /projects/x  generated from content/projects/*.json (dynamicParams = false → unknown slug 404s)
+  about/ contact/        /about /contact
+  sitemap.ts robots.ts not-found.tsx
+components/
+  layout/                SiteHeader, SiteFooter, ContactLinks
+  media/                 Media (single entry point), LazyVideo, EmbedPlayer
+  project/               ProjectCard (+ Phase 3: ProjectGallery, CategoryFilter, ProjectDetail parts)
+  type/                  Heading, Meta
+  motion/                Reveal (+ Phase 2/5: PageTransition, text splits)
+content/
+  site.ts                All site-wide copy, nav, contact, showreel config
+  projects/<slug>.json   One file per project
+lib/
+  content/types.ts       Content model + CATEGORIES (pure, safe in client components)
+  content/schema.ts      Dependency-free validator
+  content/load.ts        Reads + validates JSON, checks assets exist (Node fs)
+  projects.ts            Server-only query API: getAllProjects, getProject, getFeaturedProjects, …
+  motion.ts              GSAP motion tokens (mirror CSS tokens)
+  useGsap.ts             Scoped GSAP hook (gsap.context + auto revert)
+scripts/validate-content.ts
+public/media/            Web-ready media ONLY (see Media requirements)
+```
+
+- `lib/projects.ts` uses `fs`: import it only from Server Components / `generate*` functions. Client components import from `lib/content/types.ts`.
+- Invalid content throws during dev/build with a per-file list of problems.
+- Ordering: `order` (ascending, unique) drives homepage and archive. `featured: true` puts a project into the homepage Featured section.
+
+## Design system
+
+**Palette** (Tailwind classes `bg-carbon`, `text-bone`, …): Carbon `#101010` (background) · Bone `#EAE8E2` (text) · Concrete `#747474` (secondary/meta) · **Signal `#D7FF00` (accent: sparingly: focus, selection, a single highlight per view)**. Derived: `line`, `line-strong` (hairlines), `surface` (media placeholders). Default Tailwind colours are removed on purpose.
+
+**Type**: Archivo (variable, with `wdth` axis) for expressive display + body; JetBrains Mono for metadata.
+- Scale tokens: `text-meta` · `text-small` · `text-body` · `text-lead` · `text-heading` · `text-display` · `text-mega` (fluid `clamp`).
+- Utilities: `display-type` (800, expanded width), `condensed-type`, `meta` (mono, uppercase, tracked).
+- Components: `<Heading size="mega|display|heading|lead" as="h1…">`, `<Meta as tone>`. Pick `size` for look, `as` for outline.
+
+**Layout**: `wrap` (gutter padding, max 120rem) · `grid-editorial` (4 / 8 / 12 cols at mobile / md / lg) · spacing tokens `gutter`, `section`, `header` (e.g. `py-(--spacing-section)`).
+
+**Breakpoints**: `sm 40rem` · `md 48rem` (tablet) · `lg 64rem` (desktop) · `xl 80rem` · `2xl 96rem` · `3xl 120rem`.
+
+**Motion tokens**: CSS `--ease-out-expo` / `--ease-in-out-quart` / `--ease-out-quart`, `--duration-fast|base|slow|cinematic` (200/450/900/1400ms). GSAP mirror in `lib/motion.ts` (`ease.out = "expo.out"` etc.).
+
+**Avoid**: generic templates, corporate agency look, gradients/glassmorphism, stock imagery, gratuitous 3D, custom-cursor gimmicks, decoration without purpose, loading screens.
+
+## Component conventions
+
+- Server Components by default; `"use client"` only where interaction/animation needs it (keep client islands small).
+- One component per file, PascalCase, named exports. Props typed inline. No duplicated variants: extend with props.
+- All copy comes from `content/`, never hard-coded in components (except UI micro-labels).
+- Media always goes through `<Media>` (or `next/image` with explicit width/height or `fill` + sized parent), so there is never layout shift.
+- **GSAP**: only inside `useGsap(scopeRef, ({ reduced }) => …)`. If `reduced`, skip or jump to end state. Content must be visible without JS (animate *from* hidden at runtime, never ship hidden CSS). Use CSS transitions for simple hovers.
+- **A11y**: semantic landmarks, one `h1` per page, `aria-current` on nav, visible `:focus-visible` (Signal outline), external links announce "opens in a new tab", every video has `alt`, every embed has `title`, keyboard reachable controls.
+
+## Adding a project (workflow)
+
+1. **Inspect supplied media**: format, resolution, duration, size, aspect ratio. Masters stay out of the repo.
+2. **Create the folder** `public/media/projects/<slug>/` (slug = lowercase-kebab-case).
+3. **Prepare web assets** (see Media requirements): `thumb.jpg|webp`, `poster.jpg`, `preview.mp4` (optional loop), hero, gallery stills/clips.
+4. **Create** `content/projects/<slug>.json` (copy an existing one). Required: `slug` (= filename), `title`, `category` (`motion-design | commercial | music | experiments`), `year`, `summary` (≤200 chars), `description[]`, `role[]`, `featured`, `order` (unique), `thumbnail` (image), `hero` (image|video|embed). Optional: `client`, `credits[]`, `preview` (video), `gallery[]`, `tags[]`, `links[]`, `draft`. Every media item needs real `width`/`height`.
+5. **Validate**: `npm run validate`, then `npm run check`.
+6. **Test the route**: `npm run build`, then open `/projects/<slug>` (desktop + mobile), check media loads and plays/pauses.
+7. **Verify integration**: appears in `/work` (and homepage if `featured`), correct order, sitemap entry.
+8. **Report** files added/changed and anything outstanding. Don't touch components.
+
+Media types: `image {src, alt, width, height}` · `video {src, mobileSrc?, poster, alt, width, height, mode?: "loop"|"film"}` · `embed {provider, url, poster, title, width, height}`. `src` = `/media/...` (local) or `https://...` (external hosting; for remote *images* add the host to `remoteImageHosts` in `next.config.ts`).
+
+## Media requirements
+
+- **Never commit masters** (ProRes/MOV/MXF, AE/PR projects, PSD). `.gitignore` blocks them; keep originals in `media-source/` (git-ignored) or external storage.
+- **Video (loops/previews)**: H.264 MP4, no audio track, `+faststart`. Desktop ~1080p ≤ 4–6 Mbps; `mobileSrc` 720p ≤ 2 Mbps. Previews ≤ 10 s, aim < 3 MB. Showreel 1080p, aim < 15 MB, or external hosting.
+  `ffmpeg -i in.mov -an -c:v libx264 -crf 23 -preset slow -vf "scale=-2:1080" -pix_fmt yuv420p -movflags +faststart out-1080.mp4`
+- **Films with sound / long pieces**: external hosting (Vimeo/Mux/Cloudflare/Bunny) via `embed` or https `video.src`.
+- **Posters**: every video has one (JPG/WebP, same aspect, ≤ 300 KB). They are the LCP element and the reduced-motion fallback.
+- **Images**: source ≤ 2560px long edge, JPG/WebP/PNG; `next/image` serves AVIF/WebP + srcset. Keep any single file < 1 MB.
+- Any single file > ~20 MB should not be in git: host it externally.
+- Current SVG files in `public/media/placeholder` and `public/media/projects/*` are **development placeholders** (tagged `"placeholder"` in JSON), replaced in Phase 6.
+
+## Performance requirements
+
+- Static generation for every route. No client-side data fetching.
+- Only the above-the-fold media is `priority`; everything else lazy (`LazyVideo` attaches `src` near viewport, pauses off-screen/hidden tab).
+- No layout shift: width/height or aspect-ratio on all media; fonts via `next/font` (self-hosted, `swap`).
+- Keep client JS small: GSAP only in components that animate; no animation libraries beyond GSAP.
+- Targets: Lighthouse mobile Performance ≥ 90, CLS < 0.05, LCP < 2.5 s on 4G; Accessibility ≥ 95.
+- Respect `prefers-reduced-motion` (global CSS + `useGsap` `reduced` flag + no video autoplay).
+
+## Deployment
+
+- Repo: independent GitHub repository **`project-showtime`**. Vercel: a **separate** project on the existing account, Next.js preset, default build (`next build`). Initially the Vercel-provided `*.vercel.app` URL.
+- Env: `NEXT_PUBLIC_SITE_URL` (optional; otherwise `VERCEL_PROJECT_PRODUCTION_URL` is used for metadata/sitemap).
+- Flow: feature branch → `npm run check && npm run build` → push → Vercel preview deployment → review → merge to `main` → production. **Production deploys require explicit approval.**
+- Never link, modify or redeploy the MXR World project.
+
+## Phases
+
+1. Repository setup, architecture, design system: **done**
+2. Homepage + cinematic showreel (ShowreelPlayer, sound toggle, continuous reel→featured transition)
+3. Project archive + dynamic project pages (CategoryFilter, ProjectGallery, reveals, previews on hover)
+4. About, contact, navigation (experimental nav layer over accessible baseline)
+5. Animation, responsiveness, performance refinement (page transitions, Lighthouse pass)
+6. Content population + deployment (approval required)

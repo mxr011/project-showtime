@@ -1,0 +1,51 @@
+{
+  "slug": "kinetic-type-studies",
+  "title": "Kinetic Type Studies",
+  "category": "experiments",
+  "year": 2026,
+  "summary": "Placeholder entry. Replace with the real project summary.",
+  "description": [
+    "Placeholder description. This entry exists to exercise the project template, archive and routing during development.",
+    "Replace with the brief, the idea and the craft behind the piece in Phase 6."
+  ],
+  "role": [
+    "Typography",
+    "Animation"
+  ],
+  "featured": false,
+  "order": 40,
+  "thumbnail": {
+    "type": "image",
+    "src": "/media/projects/kinetic-type-studies/thumb.svg",
+    "alt": "Kinetic Type Studies: thumbnail",
+    "width": 1600,
+    "height": 1000
+  },
+  "hero": {
+    "type": "image",
+    "src": "/media/projects/kinetic-type-studies/hero.svg",
+    "alt": "Kinetic Type Studies: key frame",
+    "width": 1920,
+    "height": 1080
+  },
+  "gallery": [
+    {
+      "type": "image",
+      "src": "/media/projects/kinetic-type-studies/still-01.svg",
+      "alt": "Kinetic Type Studies: still 01",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "type": "image",
+      "src": "/media/projects/kinetic-type-studies/still-02.svg",
+      "alt": "Kinetic Type Studies: still 02",
+      "width": 1080,
+      "height": 1350,
+      "caption": "Portrait cut-down"
+    }
+  ],
+  "tags": [
+    "placeholder"
+  ]
+}
