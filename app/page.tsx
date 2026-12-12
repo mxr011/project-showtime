@@ -43,7 +43,7 @@ export default function HomePage() {
         <section className="wrap mt-(--spacing-section)" aria-labelledby="archive">
           <div className="mb-6 flex items-baseline justify-between">
             <Meta as="h2" id="archive" tone="bone">Selected work</Meta>
-            <Link href="/work" className="meta link-draw">All work →</Link>
+            <Link href="/work" className="meta link-draw hit-area">All work →</Link>
           </div>
           <ul className="border-t hairline">
             {archive.map((p, i) => (
@@ -66,7 +66,7 @@ export default function HomePage() {
           <Meta className="col-span-4 md:col-span-2 lg:col-span-3">(About)</Meta>
           <div className="col-span-4 md:col-span-6 lg:col-span-8">
             <p className="text-lead">{site.about.lead}</p>
-            <Link href="/about" className="meta link-draw mt-6 inline-block">More about →</Link>
+            <Link href="/about" className="meta link-draw hit-area mt-6 inline-block">More about →</Link>
           </div>
         </section>
 

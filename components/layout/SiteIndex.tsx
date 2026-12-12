@@ -95,7 +95,7 @@ export function SiteIndex({ projects, isActive }: { projects: IndexProject[]; is
         onClick={show}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="meta link-draw hidden text-bone [.js_&]:inline-block"
+        className="meta link-draw hit-area hit-area hidden text-bone [.js_&]:inline-block"
       >
         <span className="md:hidden">Menu</span>
         <span className="hidden md:inline">
@@ -128,7 +128,7 @@ export function SiteIndex({ projects, isActive }: { projects: IndexProject[]; is
         <div className="relative flex min-h-full flex-col">
           <div className="wrap flex h-(--header-h) shrink-0 items-center justify-between">
             <Meta>{site.name}</Meta>
-            <button type="button" onClick={hide} className="meta link-draw text-bone" autoFocus>
+            <button type="button" onClick={hide} className="meta link-draw hit-area text-bone" autoFocus>
               Close <span aria-hidden>×</span>
             </button>
           </div>

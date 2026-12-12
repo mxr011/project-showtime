@@ -17,7 +17,7 @@ export function CopyEmail({ email, className = "" }: { email: string; className?
   };
 
   return (
-    <button type="button" onClick={copy} className={`meta link-draw hidden text-bone [.js_&]:inline-block ${className}`}>
+    <button type="button" onClick={copy} className={`meta link-draw hit-area hidden text-bone [.js_&]:inline-block ${className}`}>
       <span aria-live="polite">{state === "copied" ? "Copied ✓" : state === "failed" ? "Copy failed" : "Copy email"}</span>
     </button>
   );

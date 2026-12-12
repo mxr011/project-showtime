@@ -20,7 +20,7 @@ export function SiteFooter() {
         <Meta>
           © {new Date().getFullYear()} {site.name}
         </Meta>
-        <Link href="#top" className="meta link-draw text-concrete">
+        <Link href="#top" className="meta link-draw hit-area text-concrete">
           Back to top ↑
         </Link>
       </div>

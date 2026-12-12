@@ -71,7 +71,7 @@ export default function AboutPage() {
             <Meta as="h2" id="about-work">
               Selected work
             </Meta>
-            <Link href="/work" className="meta link-draw text-bone">
+            <Link href="/work" className="meta link-draw hit-area text-bone">
               All work →
             </Link>
           </div>

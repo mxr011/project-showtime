@@ -83,7 +83,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
             <ul className="flex flex-wrap gap-6 pt-4">
               {project.links.map((l) => (
                 <li key={l.url}>
-                  <a href={l.url} target="_blank" rel="noopener noreferrer" className="meta link-draw">
+                  <a href={l.url} target="_blank" rel="noopener noreferrer" className="meta link-draw hit-area">
                     {l.label} ↗<span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </li>

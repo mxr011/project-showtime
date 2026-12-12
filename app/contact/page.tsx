@@ -32,7 +32,7 @@ export default function ContactPage() {
 
       <div className="mt-16 flex flex-wrap items-end justify-between gap-4">
         {site.location ? <Meta>{site.location}</Meta> : <span />}
-        <Link href="/work" className="meta link-draw text-bone">
+        <Link href="/work" className="meta link-draw hit-area text-bone">
           Selected work →
         </Link>
       </div>
