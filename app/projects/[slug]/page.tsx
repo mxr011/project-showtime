@@ -57,7 +57,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
           {project.client ? `${project.client} · ` : ""}
           {categoryLabel(project.category)} · {project.year}
         </Meta>
-        <SplitReveal text={project.title} by="words" as="h1" trigger="load" className="text-display display-type text-balance" />
+        <SplitReveal text={project.title} by="words" as="h1" trigger="load" className="text-heading display-type text-balance sm:text-display" />
       </header>
 
       <div className="wrap">

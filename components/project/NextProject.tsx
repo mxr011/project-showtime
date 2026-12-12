@@ -11,7 +11,7 @@ export function NextProject({ project }: { project: Project }) {
       <Link href={`/projects/${project.slug}`} className="group grid-editorial items-end gap-y-6">
         <div className="col-span-4 md:col-span-4 lg:col-span-6">
           <Meta className="mb-4 block">Next project →</Meta>
-          <span className="block text-display display-type text-balance transition-colors duration-(--duration-base) group-hover:text-signal">
+          <span className="block text-heading display-type text-balance transition-colors sm:text-display duration-(--duration-base) group-hover:text-signal">
             {project.title}
           </span>
           <Meta className="mt-4 block">

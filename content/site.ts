@@ -8,25 +8,27 @@ import type { VideoMedia } from "@/lib/content/types";
 export const site = {
   name: "Marlon Mosadi",
   shortName: "MMM",
-  title: "Marlon Mosadi: Motion Design",
+  title: "Marlon Mosadi: Motion Design & Animation",
+  /** Small line above the name in the homepage hero. */
+  kicker: "Motion Design · Animation",
   // TODO: final positioning line
   tagline: "Motion is the medium. Expression is the identity.",
   description:
-    "Portfolio of Marlon Mosadi: motion design, animation, commercial, music visuals and experimental work.",
+    "Portfolio of Marlon Mosadi, motion designer and animator in Johannesburg: commercials, social and digital work for brands.",
   /** Optional, e.g. "Johannesburg, South Africa". Empty = hidden. */
   location: "Johannesburg, South Africa",
 
   // TODO: final introduction copy
   intro:
-    "I design motion for brands, artists and ideas: typography that moves, images that cut on the beat, and systems that hold their shape at any speed.",
+    "I design and animate for brands, artists and ideas: typography that moves, images that cut on the beat, and systems that hold their shape at any speed.",
 
   about: {
-    lead: "I’m Marlon Mosadi, a motion designer and video editor. I make type, image and edit move with intent.",
+    lead: "I’m Marlon Mosadi, a motion designer, animator and video editor. I make type, image and edit move with intent.",
     body: [
       "I work with agencies including Ogilvy and Boomtown on campaigns for brands such as Vodacom, KFC, Tanqueray and Wimpy: commercials, in-store screens and the social feeds where most people actually watch.",
       "Most of the work is built for motion first: kinetic type, product moments that land on the beat, app walkthroughs and numbers that read at a glance. Some of it is led by the edit, like the film for Vodacom’s brand manifesto launch.",
     ],
-    services: ["Motion Design", "Video Editing", "Kinetic Typography", "Social & Digital Content", "UI & Data Animation"],
+    services: ["Motion Design", "Animation", "Video Editing", "Kinetic Typography", "Social & Digital Content", "UI & Data Motion"],
   },
 
   contact: {
@@ -56,7 +58,7 @@ export const site = {
     src: "/media/showreel/showreel-1080.mp4",
     mobileSrc: "/media/showreel/showreel-720.mp4",
     poster: "/media/showreel/showreel-poster.jpg",
-    alt: "Showreel: a montage of selected motion design work",
+    alt: "Showreel: a montage of selected motion design and animation work",
     width: 1920,
     height: 1080,
     mode: "loop",

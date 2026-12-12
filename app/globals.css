@@ -12,7 +12,7 @@
   --color-*: initial;
   --color-carbon: #101010;
   --color-bone: #eae8e2;
-  --color-concrete: #747474;
+  --color-concrete: #808080; /* 4.8:1 on Carbon (WCAG AA for small text) */
   --color-signal: #d7ff00; /* accent: use sparingly */
   --color-transparent: transparent;
   --color-current: currentColor;

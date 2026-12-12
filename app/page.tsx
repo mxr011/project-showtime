@@ -19,7 +19,7 @@ export default function HomePage() {
 
   return (
     <>
-      <HomeHero name={site.name} kicker="Motion Design · Portfolio" reel={site.showreel} />
+      <HomeHero name={site.name} kicker={site.kicker} reel={site.showreel} />
 
       <div className="relative z-10 bg-carbon md:-mt-[100svh]">
         {/* 3. Introduction */}

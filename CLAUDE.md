@@ -50,7 +50,7 @@ components/
   project/               ProjectCard, CardMedia (thumb + hover preview), ProjectGallery (auto layout from aspect ratios), NextProject
   work/                  WorkArchive (filter ?category=, grid/index views), CategoryFilter
   type/                  Heading, Meta, SplitText (server-rendered char/word split)
-  motion/                Reveal, SplitReveal (masked type reveal), ClipReveal (media wipe) (+ Phase 5: PageTransition)
+  motion/                Reveal, SplitReveal (masked type reveal), ClipReveal (media wipe), PageTransition (client navigations only)
 content/
   site.ts                All site-wide copy, nav, contact, showreel config
   projects/<slug>.json   One file per project
@@ -73,7 +73,7 @@ public/media/            Web-ready media ONLY (see Media requirements)
 
 ## Design system
 
-**Palette** (Tailwind classes `bg-carbon`, `text-bone`, …): Carbon `#101010` (background) · Bone `#EAE8E2` (text) · Concrete `#747474` (secondary/meta) · **Signal `#D7FF00` (accent: sparingly: focus, selection, a single highlight per view)**. Derived: `line`, `line-strong` (hairlines), `surface` (media placeholders). Default Tailwind colours are removed on purpose.
+**Palette** (Tailwind classes `bg-carbon`, `text-bone`, …): Carbon `#101010` (background) · Bone `#EAE8E2` (text) · Concrete `#808080` (secondary/meta, 4.8:1 on Carbon: keep ≥ 4.5:1) · **Signal `#D7FF00` (accent: sparingly: focus, selection, a single highlight per view)**. Derived: `line`, `line-strong` (hairlines), `surface` (media placeholders). Default Tailwind colours are removed on purpose.
 
 **Type**: Archivo (variable, with `wdth` axis) for expressive display + body; JetBrains Mono for metadata.
 - Scale tokens: `text-meta` · `text-small` · `text-body` · `text-lead` · `text-statement` (intro/statements) · `text-heading` · `text-display` · `text-mega` (fluid `clamp`).
@@ -151,5 +151,5 @@ Media types: `image {src, alt, width, height}` · `video {src, mobileSrc?, poste
 2. Homepage + cinematic showreel: **done** (awaiting real reel file)
 3. Project archive + dynamic project pages (CategoryFilter, ProjectGallery, reveals, previews on hover): **done** (real footage in, facts awaiting confirmation: projects tagged `review-pending`)
 4. About, contact, navigation (experimental nav layer over accessible baseline): **done** (email, socials, location, availability awaiting Marlon; empty values are hidden)
-5. Animation, responsiveness, performance refinement (page transitions, Lighthouse pass)
+5. Animation, responsiveness, performance refinement (page transitions, Lighthouse pass): **done** (PageTransition via app/template.tsx; films preload metadata only; posters via image optimiser)
 6. Content population + deployment (approval required)

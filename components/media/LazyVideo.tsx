@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { preload } from "react-dom";
+import { getImageProps } from "next/image";
 import type { VideoMedia } from "@/lib/content/types";
 import { REDUCED_MOTION_QUERY } from "@/lib/motion";
 
@@ -17,6 +19,13 @@ type Props = {
 
 const MOBILE_QUERY = "(max-width: 47.99rem)";
 
+/** Posters go through the image optimiser (AVIF/WebP, capped size) instead of the raw file. */
+function posterUrl(media: VideoMedia) {
+  if (!media.poster || media.poster.endsWith(".svg")) return media.poster;
+  const width = Math.min(media.width, 960); // 960 CSS px → optimiser serves the 2x (≈1920) variant at most
+  return getImageProps({ src: media.poster, alt: "", width, height: Math.round((width * media.height) / media.width), quality: 75 }).props.src;
+}
+
 /**
  * Performance-first video:
  * – poster renders immediately (no layout shift: aspect ratio from width/height)
@@ -24,9 +33,14 @@ const MOBILE_QUERY = "(max-width: 47.99rem)";
  * – mobile viewports get `mobileSrc` when provided
  * – plays only while visible, pauses off-screen and when the tab is hidden
  * – reduced motion: no autoplay, poster stays
+ * – films (with sound, controls) never preload more than metadata until played
  */
 export function LazyVideo({ media, className = "", priority = false, autoPlay = true, onReady }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
+  const isFilm = media.mode === "film";
+  const poster = posterUrl(media);
+  // Above-the-fold poster is usually the LCP element: fetch it early.
+  if (priority && poster) preload(poster, { as: "image", fetchPriority: "high" });
 
   useEffect(() => {
     const el = ref.current;
@@ -72,21 +86,19 @@ export function LazyVideo({ media, className = "", priority = false, autoPlay = 
     };
   }, [media.src, media.mobileSrc, media.mode, priority, autoPlay, onReady]);
 
-  const isFilm = media.mode === "film";
-
   return (
     <video
       ref={ref}
       className={`h-full w-full object-cover ${className}`}
       style={{ aspectRatio: `${media.width} / ${media.height}` }}
-      poster={media.poster}
+      poster={poster}
       width={media.width}
       height={media.height}
       muted={!isFilm}
       loop={!isFilm}
       playsInline
       controls={isFilm}
-      preload={priority ? "auto" : "none"}
+      preload={isFilm ? "metadata" : priority ? "auto" : "none"}
       aria-label={media.alt}
     />
   );
