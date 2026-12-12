@@ -7,14 +7,13 @@
   "summary": "Vodacom’s Youth Month campaign, curated by young South Africans for young South Africans: a launch film, a case film and a social rollout built on their own content.",
   "description": [
     "For Youth Month 2021, Vodacom asked young South Africans to define what NXT LVL means to them. The campaign opened with a film of young creators showing off their skills, produced with Disco Creatives, then rolled out on social media through content the youth made themselves under #VodacomNXTLVL, #NXTLVLYou and their own tags: #NXTLVLFlow, #NXTLVLDrip, #NXTLVLSkills.",
-    "Made at VMLY&R South Africa, with motion design by Marlon and art director Nomonde Mtetwa. The launch film, case film, social stories and banners below are all from the campaign.",
-    "Bookmarks Awards: Bronze, User-Generated Content (2022). Effie Awards: Finalist (2022)."
+    "Made at VMLY&R South Africa, with motion design by Marlon and art director Nomonde Mtetwa. The launch film, case film, social stories and banners below are all from the campaign."
   ],
   "role": [
     "Motion Design"
   ],
-  "featured": false,
-  "order": 90,
+  "featured": true,
+  "order": 5,
   "credits": [
     {
       "role": "Agency",
@@ -47,6 +46,19 @@
     {
       "role": "Production",
       "name": "Disco Creatives"
+    }
+  ],
+  "awards": [
+    {
+      "show": "Bookmarks Awards",
+      "result": "Bronze",
+      "category": "User-Generated Content",
+      "year": 2022
+    },
+    {
+      "show": "Effie Awards",
+      "result": "Finalist",
+      "year": 2022
     }
   ],
   "thumbnail": {

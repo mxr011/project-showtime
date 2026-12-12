@@ -85,6 +85,13 @@ export function validateProject(data: unknown, fileSlug: string): ValidationResu
       if (!isObj(c) || !isStr(c.role) || !isStr(c.name)) issues.push(`credits[${i}]: { role, name } required`);
     });
   }
+  if (d.awards !== undefined) {
+    if (!Array.isArray(d.awards)) issues.push("awards: array if present");
+    else d.awards.forEach((a, i) => {
+      if (!isObj(a) || !isStr(a.show) || !isStr(a.result) || !isNum(a.year) || (a.category !== undefined && !isStr(a.category)))
+        issues.push(`awards[${i}]: { show, result, year, category? } required`);
+    });
+  }
   if (d.links !== undefined) {
     if (!Array.isArray(d.links)) issues.push("links: array if present");
     else d.links.forEach((l, i) => {

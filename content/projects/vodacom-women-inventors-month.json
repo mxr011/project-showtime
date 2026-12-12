@@ -18,7 +18,7 @@
     }
   ],
   "featured": false,
-  "order": 70,
+  "order": 125,
   "thumbnail": {
     "type": "image",
     "src": "/media/projects/vodacom-women-inventors-month/preview.jpg",
@@ -68,5 +68,6 @@
   ],
   "tags": [
     "review-pending"
-  ]
+  ],
+  "draft": true
 }

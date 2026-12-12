@@ -5,6 +5,8 @@ import { categoryLabel } from "@/lib/content/types";
 import { Meta } from "@/components/type/Meta";
 import { ClipReveal } from "@/components/motion/ClipReveal";
 import { LazyVideo } from "@/components/media/LazyVideo";
+import { AwardFrame } from "@/components/project/AwardFrame";
+import { awardLabel } from "@/lib/content/types";
 
 /**
  * Editorial rhythm for featured panels, cycling: full-bleed → left → right.
@@ -38,6 +40,7 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
                     {String(i + 1).padStart(2, "0")} / {total}
                   </Meta>
                   <Meta>
+                    {p.awards?.length ? <span className="mr-3 text-signal">{awardLabel(p.awards[0])}</span> : null}
                     {categoryLabel(p.category)} · {p.year}
                   </Meta>
                 </div>
@@ -51,6 +54,7 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
                       <Image src={p.thumbnail.src} alt={p.thumbnail.alt} fill sizes={l.sizes} className="object-cover" />
                     )}
                   </div>
+                  <AwardFrame awards={p.awards} />
                 </ClipReveal>
 
                 <div className="mt-5 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">

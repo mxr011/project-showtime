@@ -7,6 +7,7 @@ import { Media } from "@/components/media/Media";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { ClipReveal } from "@/components/motion/ClipReveal";
 import { BuildInspector } from "@/components/project/BuildInspector";
+import { AwardFrame } from "@/components/project/AwardFrame";
 import { ProjectGallery } from "@/components/project/ProjectGallery";
 import { NextProject } from "@/components/project/NextProject";
 
@@ -62,11 +63,13 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
         {hero.type === "embed" ? (
           <ClipReveal draw className={heroIsPortrait ? "mx-auto max-w-md" : ""}>
             <Media media={hero} priority sizes={heroIsPortrait ? "28rem" : "(min-width: 120rem) 120rem, 100vw"} />
+            <AwardFrame awards={project.awards} />
           </ClipReveal>
         ) : (
           <BuildInspector className={heroIsPortrait ? "mx-auto max-w-md" : ""}>
             <ClipReveal draw>
               <Media media={hero} priority sizes={heroIsPortrait ? "28rem" : "(min-width: 120rem) 120rem, 100vw"} />
+              <AwardFrame awards={project.awards} />
             </ClipReveal>
           </BuildInspector>
         )}
@@ -80,6 +83,21 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
               <dd className="mt-1">{v}</dd>
             </div>
           ))}
+          {project.awards?.length ? (
+            <div className="col-span-2">
+              <Meta as="dt" tone="signal">Recognition</Meta>
+              <dd className="mt-1">
+                <ul className="space-y-1">
+                  {project.awards.map((a) => (
+                    <li key={a.show + a.result}>
+                      {a.result}, {a.show} {a.year}
+                      {a.category ? <span className="text-concrete"> · {a.category}</span> : null}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ) : null}
         </dl>
         <div className="col-span-4 space-y-6 md:col-span-5 lg:col-span-7 lg:col-start-6">
           <SplitReveal text={project.summary} by="words" className="text-statement font-medium text-pretty" />

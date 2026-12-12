@@ -67,6 +67,8 @@ export type Project = {
   role: string[];
   client?: string;
   credits?: Credit[];
+  /** awards and shortlists; any entry marks the project as award-winning across the site */
+  awards?: Award[];
   featured: boolean;
   /** lower = earlier. Shared ordering across homepage and archive. */
   order: number;
@@ -82,6 +84,18 @@ export type Project = {
   /** drafts are validated but excluded from the site */
   draft?: boolean;
 };
+
+export type Award = {
+  /** the award show, e.g. "Bookmarks Awards" */
+  show: string;
+  /** the result, e.g. "Bronze", "Finalist" */
+  result: string;
+  category?: string;
+  year: number;
+};
+
+/** Short label for the award mark, e.g. "Bronze · Bookmarks Awards 2022". */
+export const awardLabel = (a: Award) => `${a.result} · ${a.show} ${a.year}`;
 
 export const categoryLabel = (slug: CategorySlug): string =>
   CATEGORIES.find((c) => c.slug === slug)?.label ?? slug;
