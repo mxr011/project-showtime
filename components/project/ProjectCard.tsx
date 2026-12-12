@@ -19,8 +19,11 @@ export function ProjectCard({
   index?: number;
 }) {
   return (
-    <Link href={`/projects/${project.slug}`} className="group block" aria-label={`${project.title}, ${categoryLabel(project.category)}, ${project.year}`}>
-      <CardMedia thumbnail={project.thumbnail} preview={project.preview} sizes={sizes} priority={priority} ratio="16 / 9" />
+    <Link href={`/projects/${project.slug}`} className="group block">
+      {/* The link is named by its visible title and metadata; the thumbnail would only repeat it. */}
+      <div aria-hidden="true">
+        <CardMedia thumbnail={project.thumbnail} preview={project.preview} sizes={sizes} priority={priority} ratio="16 / 9" />
+      </div>
       <div className="mt-3 flex items-baseline justify-between gap-4">
         <h3 className="text-lead font-semibold tracking-tight text-balance transition-transform duration-(--duration-base) ease-(--ease-out-expo) group-hover:translate-x-2">
           {project.title}
