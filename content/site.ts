@@ -30,8 +30,7 @@ export const site = {
   },
 
   contact: {
-    // TODO: real public contact address (Marlon to supply)
-    email: "hello@example.com",
+    email: "mosadi2327@gmail.com",
     /** Public profiles, e.g. { label: "Instagram", url: "https://instagram.com/handle" }. Empty = hidden. */
     links: [] as { label: string; url: string }[],
     /** Optional, e.g. "Available for freelance from March". Empty = hidden. */
