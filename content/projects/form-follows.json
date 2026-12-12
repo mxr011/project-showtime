@@ -13,7 +13,7 @@
   ],
   "client": "TODO Client",
   "featured": false,
-  "order": 60,
+  "order": 960,
   "thumbnail": {
     "type": "image",
     "src": "/media/projects/form-follows/thumb.svg",
@@ -47,5 +47,6 @@
   ],
   "tags": [
     "placeholder"
-  ]
+  ],
+  "draft": true
 }

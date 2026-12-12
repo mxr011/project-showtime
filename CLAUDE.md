@@ -47,7 +47,8 @@ components/
   layout/                SiteHeader, SiteFooter, ContactLinks
   home/                  HomeHero (identity → reel → curtain sequence), FeaturedProjects
   media/                 Media (single entry point), LazyVideo, EmbedPlayer, ShowreelPlayer + ShowreelControls
-  project/               ProjectCard (+ Phase 3: ProjectGallery, CategoryFilter, ProjectDetail parts)
+  project/               ProjectCard, CardMedia (thumb + hover preview), ProjectGallery (auto layout from aspect ratios), NextProject
+  work/                  WorkArchive (filter ?category=, grid/index views), CategoryFilter
   type/                  Heading, Meta, SplitText (server-rendered char/word split)
   motion/                Reveal, SplitReveal (masked type reveal), ClipReveal (media wipe) (+ Phase 5: PageTransition)
 content/
@@ -61,6 +62,7 @@ lib/
   motion.ts              GSAP motion tokens (mirror CSS tokens)
   useGsap.ts             Scoped GSAP hook (gsap.context + auto revert)
 scripts/validate-content.ts
+scripts/media.sh         ffmpeg presets for web exports (film / loop / still / composite / info)
 public/media/            Web-ready media ONLY (see Media requirements)
 ```
 
@@ -99,9 +101,9 @@ public/media/            Web-ready media ONLY (see Media requirements)
 
 ## Adding a project (workflow)
 
-1. **Inspect supplied media**: format, resolution, duration, size, aspect ratio. Masters stay out of the repo.
+1. **Inspect supplied media** in `media-source/` (git-ignored intake: `showreel/`, `work/<project>/`, optional `notes.txt` per project; see `media-source/README.txt`). Check format, resolution, duration, size, aspect ratio with `ffprobe`. Masters never leave `media-source/`. Missing facts (title, client, year, role, public OK?) → draft and ask; never invent credits or clients.
 2. **Create the folder** `public/media/projects/<slug>/` (slug = lowercase-kebab-case).
-3. **Prepare web assets** (see Media requirements): `thumb.jpg|webp`, `poster.jpg`, `preview.mp4` (optional loop), hero, gallery stills/clips.
+3. **Prepare web assets** with `scripts/media.sh` (see Media requirements): `film` (with sound), `loop` (silent preview), `still` (poster/thumb), `composite` (several portrait clips side by side on a 16:9 Carbon canvas: the thumbnail/preview for vertical-only sets). Gallery layout needs no code: landscape items get a full row, portrait/square items share balanced rows.
 4. **Create** `content/projects/<slug>.json` (copy an existing one). Required: `slug` (= filename), `title`, `category` (`motion-design | commercial | music | experiments`), `year`, `summary` (≤200 chars), `description[]`, `role[]`, `featured`, `order` (unique), `thumbnail` (image), `hero` (image|video|embed). Optional: `client`, `credits[]`, `preview` (video), `gallery[]`, `tags[]`, `links[]`, `draft`. Every media item needs real `width`/`height`.
 5. **Validate**: `npm run validate`, then `npm run check`.
 6. **Test the route**: `npm run build`, then open `/projects/<slug>` (desktop + mobile), check media loads and plays/pauses.
@@ -147,7 +149,7 @@ Media types: `image {src, alt, width, height}` · `video {src, mobileSrc?, poste
 
 1. Repository setup, architecture, design system: **done**
 2. Homepage + cinematic showreel: **done** (awaiting real reel file)
-3. Project archive + dynamic project pages (CategoryFilter, ProjectGallery, reveals, previews on hover)
+3. Project archive + dynamic project pages (CategoryFilter, ProjectGallery, reveals, previews on hover): **done** (real footage in, facts awaiting confirmation: projects tagged `review-pending`)
 4. About, contact, navigation (experimental nav layer over accessible baseline)
 5. Animation, responsiveness, performance refinement (page transitions, Lighthouse pass)
 6. Content population + deployment (approval required)

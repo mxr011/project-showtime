@@ -1,0 +1,86 @@
+{
+  "slug": "vodacom-social-set",
+  "title": "Social Motion Set",
+  "category": "commercial",
+  "year": 2025,
+  "summary": "A run of fast social spots for Vodacom: device deals, the WhatsApp Channel launch and partner rewards.",
+  "description": [
+    "A collection of vertical social pieces covering a device deal, the Vodacom WhatsApp Channel announcement, the 'All you need is love' campaign and a partner rewards ad."
+  ],
+  "role": [
+    "Motion Design"
+  ],
+  "client": "Vodacom",
+  "featured": false,
+  "order": 100,
+  "thumbnail": {
+    "type": "image",
+    "src": "/media/projects/vodacom-social-set/preview.jpg",
+    "alt": "Four Vodacom social animations side by side",
+    "width": 1920,
+    "height": 1080
+  },
+  "preview": {
+    "type": "video",
+    "src": "/media/projects/vodacom-social-set/preview.mp4",
+    "poster": "/media/projects/vodacom-social-set/preview.jpg",
+    "alt": "Vodacom social animations side by side",
+    "width": 1920,
+    "height": 1080,
+    "mode": "loop"
+  },
+  "hero": {
+    "type": "video",
+    "src": "/media/projects/vodacom-social-set/preview.mp4",
+    "poster": "/media/projects/vodacom-social-set/preview.jpg",
+    "alt": "Vodacom social animations side by side",
+    "width": 1920,
+    "height": 1080,
+    "mode": "loop"
+  },
+  "gallery": [
+    {
+      "type": "video",
+      "src": "/media/projects/vodacom-social-set/iphone-deal.mp4",
+      "poster": "/media/projects/vodacom-social-set/iphone-deal.jpg",
+      "alt": "Vodacom device deal social spot",
+      "width": 720,
+      "height": 1280,
+      "mode": "film",
+      "caption": "Device deal"
+    },
+    {
+      "type": "video",
+      "src": "/media/projects/vodacom-social-set/all-you-need-is-love.mp4",
+      "poster": "/media/projects/vodacom-social-set/all-you-need-is-love.jpg",
+      "alt": "Vodacom All you need is love",
+      "width": 720,
+      "height": 1280,
+      "mode": "film",
+      "caption": "All you need is love"
+    },
+    {
+      "type": "video",
+      "src": "/media/projects/vodacom-social-set/whatsapp-channel.mp4",
+      "poster": "/media/projects/vodacom-social-set/whatsapp-channel.jpg",
+      "alt": "Vodacom WhatsApp Channel announcement",
+      "width": 720,
+      "height": 1280,
+      "mode": "film",
+      "caption": "WhatsApp Channel"
+    },
+    {
+      "type": "video",
+      "src": "/media/projects/vodacom-social-set/partners.mp4",
+      "poster": "/media/projects/vodacom-social-set/partners.jpg",
+      "alt": "Vodacom partner rewards ad",
+      "width": 720,
+      "height": 1280,
+      "mode": "film",
+      "caption": "Partner rewards"
+    }
+  ],
+  "tags": [
+    "review-pending"
+  ]
+}

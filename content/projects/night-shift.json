@@ -23,8 +23,8 @@
       "name": "TODO"
     }
   ],
-  "featured": true,
-  "order": 20,
+  "featured": false,
+  "order": 920,
   "thumbnail": {
     "type": "image",
     "src": "/media/projects/night-shift/thumb.svg",
@@ -58,5 +58,6 @@
   ],
   "tags": [
     "placeholder"
-  ]
+  ],
+  "draft": true
 }

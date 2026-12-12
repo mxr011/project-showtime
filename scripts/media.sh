@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Web media exporter for Project Showtime. Run from the project root.
+# Masters stay in media-source/ (git-ignored); outputs go to public/media/.
+#
+#   scripts/media.sh film      <in> <out.mp4>                    film with sound; long edge ≤ 1920 landscape,
+#                                                                 ≤ 1280 portrait/square (CRF=23)
+#   scripts/media.sh loop      <in> <out.mp4> [start] [dur]      silent loop, long edge ≤ 1280 (CRF=28)
+#   scripts/media.sh still     <in> <out.jpg> [time]             poster/still, long edge ≤ 1920
+#   scripts/media.sh composite <out-base> <dur> <in>...          16:9 Carbon canvas with N clips side by side
+#                                                                 → <out-base>.mp4 (silent loop) + <out-base>.jpg
+#   scripts/media.sh info      <file>                             duration, size, bitrate
+#
+# Env overrides: CRF, MAXEDGE.
+set -euo pipefail
+
+CARBON="0x101010"
+cmd="${1:-}"; shift || true
+ff() { ffmpeg -nostdin -hide_banner -loglevel error -y "$@"; }
+landscape() { local wh; wh=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$1"); [ "${wh%,*}" -gt "${wh#*,}" ]; }
+fit() { local e="$1"; echo "scale=${e}:${e}:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=lanczos"; }
+
+case "$cmd" in
+  film)
+    edge="${MAXEDGE:-$(landscape "$1" && echo 1920 || echo 1280)}"
+    ff -i "$1" -vf "$(fit "$edge"),format=yuv420p" \
+      -c:v libx264 -preset slow -crf "${CRF:-23}" -profile:v high \
+      -c:a aac -b:a 128k -ac 2 -movflags +faststart "$2"
+    ;;
+  loop)
+    ff -ss "${3:-0}" -i "$1" ${4:+-t "$4"} -vf "$(fit "${MAXEDGE:-1280}"),format=yuv420p" \
+      -an -c:v libx264 -preset slow -crf "${CRF:-28}" -profile:v high -movflags +faststart "$2"
+    ;;
+  still)
+    ff -ss "${3:-1}" -i "$1" -frames:v 1 -vf "$(fit "${MAXEDGE:-1920}")" -q:v 3 "$2"
+    ;;
+  composite)
+    out="$1"; dur="$2"; shift 2
+    files=("$@"); n=${#files[@]}; inputs=(); filter=""; stack=""
+    for f in "${files[@]}"; do inputs+=(-stream_loop -1 -t "$dur" -i "$f"); done
+    i=0
+    for f in "$@"; do
+      filter+="[$i:v]scale=-2:820:flags=lanczos,setsar=1,format=yuv420p[c$i];"
+      stack+="[c$i]"
+      if ((i < n - 1)); then filter+="color=c=${CARBON}:s=40x820:d=${dur}[g$i];"; stack+="[g$i]"; fi
+      i=$((i + 1))
+    done
+    count=$((n * 2 - 1))
+    if ((n == 1)); then filter+="[c0]"; else filter+="${stack}hstack=inputs=${count},"; fi
+    filter+="scale=1760:900:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=${CARBON},format=yuv420p[v]"
+    ff "${inputs[@]}" -filter_complex "$filter" -map "[v]" -t "$dur" -an \
+      -c:v libx264 -preset slow -crf "${CRF:-27}" -profile:v high -movflags +faststart "$out.mp4"
+    ff -ss "$(awk "BEGIN{print $dur*0.6}")" -i "$out.mp4" -frames:v 1 -q:v 3 "$out.jpg"
+    ;;
+  info)
+    ffprobe -v error -show_entries format=duration,size,bit_rate:stream=width,height \
+      -of default=nw=1 "$1" | paste -sd' ' -
+    ;;
+  *)
+    sed -n '2,14p' "$0"; exit 1
+    ;;
+esac

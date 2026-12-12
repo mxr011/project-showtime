@@ -23,8 +23,8 @@
       "name": "TODO"
     }
   ],
-  "featured": true,
-  "order": 10,
+  "featured": false,
+  "order": 910,
   "thumbnail": {
     "type": "image",
     "src": "/media/projects/signal-loss/thumb.svg",
@@ -58,5 +58,6 @@
   ],
   "tags": [
     "placeholder"
-  ]
+  ],
+  "draft": true
 }

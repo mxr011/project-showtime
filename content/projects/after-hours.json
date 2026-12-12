@@ -13,7 +13,7 @@
     "Motion Design"
   ],
   "featured": false,
-  "order": 50,
+  "order": 950,
   "thumbnail": {
     "type": "image",
     "src": "/media/projects/after-hours/thumb.svg",
@@ -47,5 +47,6 @@
   ],
   "tags": [
     "placeholder"
-  ]
+  ],
+  "draft": true
 }

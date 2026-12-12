@@ -1,0 +1,66 @@
+{
+  "slug": "vodacom-women-inventors-month",
+  "title": "Women Inventors Month",
+  "category": "motion-design",
+  "year": 2025,
+  "summary": "Voice-note style social pieces for Vodacom celebrating International Women Inventors Month.",
+  "description": [
+    "Vertical social pieces framed as playable voice notes, each introducing a woman inventor inside the Vodacom speech-mark."
+  ],
+  "role": [
+    "Motion Design"
+  ],
+  "client": "Vodacom",
+  "featured": false,
+  "order": 90,
+  "thumbnail": {
+    "type": "image",
+    "src": "/media/projects/vodacom-women-inventors-month/preview.jpg",
+    "alt": "Two Vodacom voice-note animations side by side",
+    "width": 1920,
+    "height": 1080
+  },
+  "preview": {
+    "type": "video",
+    "src": "/media/projects/vodacom-women-inventors-month/preview.mp4",
+    "poster": "/media/projects/vodacom-women-inventors-month/preview.jpg",
+    "alt": "Vodacom Women Inventors Month animations side by side",
+    "width": 1920,
+    "height": 1080,
+    "mode": "loop"
+  },
+  "hero": {
+    "type": "video",
+    "src": "/media/projects/vodacom-women-inventors-month/preview.mp4",
+    "poster": "/media/projects/vodacom-women-inventors-month/preview.jpg",
+    "alt": "Vodacom Women Inventors Month animations side by side",
+    "width": 1920,
+    "height": 1080,
+    "mode": "loop"
+  },
+  "gallery": [
+    {
+      "type": "video",
+      "src": "/media/projects/vodacom-women-inventors-month/voice-note-hazel.mp4",
+      "poster": "/media/projects/vodacom-women-inventors-month/voice-note-hazel.jpg",
+      "alt": "Vodacom voice note: Hazel",
+      "width": 720,
+      "height": 1280,
+      "mode": "film",
+      "caption": "Hazel"
+    },
+    {
+      "type": "video",
+      "src": "/media/projects/vodacom-women-inventors-month/voice-note-luyanda.mp4",
+      "poster": "/media/projects/vodacom-women-inventors-month/voice-note-luyanda.jpg",
+      "alt": "Vodacom voice note: Luyanda",
+      "width": 720,
+      "height": 1280,
+      "mode": "film",
+      "caption": "Luyanda"
+    }
+  ],
+  "tags": [
+    "review-pending"
+  ]
+}

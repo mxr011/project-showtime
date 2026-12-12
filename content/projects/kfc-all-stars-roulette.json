@@ -1,0 +1,44 @@
+{
+  "slug": "kfc-all-stars-roulette",
+  "title": "All Stars Roulette",
+  "category": "commercial",
+  "year": 2025,
+  "summary": "A spin-the-wheel gamification spot for KFC's All Stars menu, built for vertical social.",
+  "description": [
+    "A roulette mechanic for KFC's All Stars campaign: the wheel spins through the menu and lands on the deal, framed for 9:16 social placements."
+  ],
+  "role": [
+    "Motion Design"
+  ],
+  "client": "KFC",
+  "featured": false,
+  "order": 70,
+  "thumbnail": {
+    "type": "image",
+    "src": "/media/projects/kfc-all-stars-roulette/preview.jpg",
+    "alt": "KFC All Stars Roulette vertical animation",
+    "width": 1920,
+    "height": 1080
+  },
+  "preview": {
+    "type": "video",
+    "src": "/media/projects/kfc-all-stars-roulette/preview.mp4",
+    "poster": "/media/projects/kfc-all-stars-roulette/preview.jpg",
+    "alt": "KFC All Stars Roulette animation",
+    "width": 1920,
+    "height": 1080,
+    "mode": "loop"
+  },
+  "hero": {
+    "type": "video",
+    "src": "/media/projects/kfc-all-stars-roulette/roulette.mp4",
+    "poster": "/media/projects/kfc-all-stars-roulette/roulette.jpg",
+    "alt": "KFC All Stars Roulette, 9:16",
+    "width": 720,
+    "height": 1280,
+    "mode": "film"
+  },
+  "tags": [
+    "review-pending"
+  ]
+}

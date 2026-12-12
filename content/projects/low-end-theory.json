@@ -12,8 +12,8 @@
     "Music Visuals",
     "Art Direction"
   ],
-  "featured": true,
-  "order": 30,
+  "featured": false,
+  "order": 930,
   "thumbnail": {
     "type": "image",
     "src": "/media/projects/low-end-theory/thumb.svg",
@@ -47,5 +47,6 @@
   ],
   "tags": [
     "placeholder"
-  ]
+  ],
+  "draft": true
 }

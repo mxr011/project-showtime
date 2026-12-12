@@ -1,0 +1,68 @@
+{
+  "slug": "vodacom-brand-manifesto",
+  "title": "Brand Manifesto",
+  "category": "commercial",
+  "year": 2025,
+  "summary": "A brand film for Vodacom about what happens when we connect.",
+  "description": [
+    "A 97-second manifesto film moving through everyday South African moments, from home workouts to taxi ranks at night, tied together by a single line: when we connect.",
+    "Delivered as a 16:9 film."
+  ],
+  "role": [
+    "Motion Design"
+  ],
+  "client": "Vodacom",
+  "featured": true,
+  "order": 10,
+  "thumbnail": {
+    "type": "image",
+    "src": "/media/projects/vodacom-brand-manifesto/poster.jpg",
+    "alt": "Vodacom Brand Manifesto: a village at dusk under the line 'when we connect'",
+    "width": 1920,
+    "height": 1080
+  },
+  "preview": {
+    "type": "video",
+    "src": "/media/projects/vodacom-brand-manifesto/preview.mp4",
+    "poster": "/media/projects/vodacom-brand-manifesto/poster.jpg",
+    "alt": "Excerpt from the Vodacom Brand Manifesto",
+    "width": 1280,
+    "height": 720,
+    "mode": "loop"
+  },
+  "hero": {
+    "type": "video",
+    "src": "/media/projects/vodacom-brand-manifesto/manifesto.mp4",
+    "poster": "/media/projects/vodacom-brand-manifesto/poster.jpg",
+    "alt": "Vodacom Brand Manifesto film",
+    "width": 1280,
+    "height": 720,
+    "mode": "film"
+  },
+  "gallery": [
+    {
+      "type": "image",
+      "src": "/media/projects/vodacom-brand-manifesto/still-1.jpg",
+      "alt": "Still: a man training at home",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "image",
+      "src": "/media/projects/vodacom-brand-manifesto/still-2.jpg",
+      "alt": "Still from the manifesto",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "image",
+      "src": "/media/projects/vodacom-brand-manifesto/still-3.jpg",
+      "alt": "Still from the manifesto",
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "tags": [
+    "review-pending"
+  ]
+}
