@@ -113,6 +113,7 @@ Media types: `image {src, alt, width, height}` · `video {src, mobileSrc?, poste
   `ffmpeg -i in.mov -an -c:v libx264 -crf 23 -preset slow -vf "scale=-2:1080" -pix_fmt yuv420p -movflags +faststart out-1080.mp4`
 - **Films with sound / long pieces**: external hosting (Vimeo/Mux/Cloudflare/Bunny) via `embed` or https `video.src`.
 - **Posters**: every video has one (JPG/WebP, same aspect, ≤ 300 KB). They are the LCP element and the reduced-motion fallback.
+- **Caching**: `/media/*` is cached 1 day (+7 days stale-while-revalidate), so a file replaced under the same name updates within a day. For an instant change, use a new filename (e.g. `thumb-v2.jpg`).
 - **Images**: source ≤ 2560px long edge, JPG/WebP/PNG; `next/image` serves AVIF/WebP + srcset. Keep any single file < 1 MB.
 - Any single file > ~20 MB should not be in git: host it externally.
 - Current SVG files in `public/media/placeholder` and `public/media/projects/*` are **development placeholders** (tagged `"placeholder"` in JSON), replaced in Phase 6.
@@ -128,7 +129,8 @@ Media types: `image {src, alt, width, height}` · `video {src, mobileSrc?, poste
 
 ## Deployment
 
-- Repo: **https://github.com/mxr011/project-showtime** (public). Vercel: separate project **`project-showtime`** in the **MXR World** team (imported via the dashboard), Next.js preset, default build (`next build`). Initially the Vercel-provided `*.vercel.app` URL.
+- Repo: **https://github.com/mxr011/project-showtime** (public). Vercel: separate project **`project-showtime`** in the **MXR World** team (imported via the dashboard), Next.js preset, default build (`next build`).
+- Production URL: **https://project-showtime-two.vercel.app** (`project-showtime.vercel.app` belongs to someone else). Preview deployments sit behind Vercel Authentication (team default).
 - Env: `NEXT_PUBLIC_SITE_URL` (optional; otherwise `VERCEL_PROJECT_PRODUCTION_URL` is used for metadata/sitemap).
 - **`main` = production.** Vercel deploys every push to `main` to production automatically, so:
   - **Never commit or push directly to `main`.** All work happens on branches (`phase-2/...`, `content/<slug>`, `fix/...`).
