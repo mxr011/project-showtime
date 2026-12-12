@@ -8,6 +8,7 @@ import { HomeHero } from "@/components/home/HomeHero";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { pageMeta } from "@/lib/seo";
+import { AmbientField } from "@/components/motion/AmbientField";
 
 export const metadata: Metadata = pageMeta({ path: "/", description: site.description });
 
@@ -25,7 +26,9 @@ export default function HomePage() {
     <>
       <HomeHero name={site.name} kicker={site.kicker} reel={site.showreel} />
 
-      <div className="relative z-10 bg-carbon md:-mt-[100svh]">
+      <div className="relative z-10 bg-carbon [clip-path:inset(0)] md:-mt-[100svh]">
+        {/* PROTOTYPE: same field inside the curtain (it is opaque so it can cover the reel). */}
+        <AmbientField className="-z-10" />
         {/* 3. Introduction */}
         <section className="wrap grid-editorial gap-y-6 pt-(--spacing-section) pb-(--spacing-section)" aria-label="Introduction">
           <Meta className="col-span-4 md:col-span-2 lg:col-span-3">(Intro)</Meta>

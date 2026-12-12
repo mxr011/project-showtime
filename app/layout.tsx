@@ -4,6 +4,7 @@ import { site, siteUrl } from "@/content/site";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { getAllProjects } from "@/lib/projects";
+import { AmbientField, AmbientSwitcher } from "@/components/motion/AmbientField";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -43,12 +44,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body id="top">
+        <AmbientField className="-z-10" />
         <a href="#main" className="sr-only-focusable meta top-3 left-3 z-[60] bg-signal px-3 py-2 text-carbon">
           Skip to content
         </a>
         <SiteHeader projects={indexProjects} />
         <main id="main">{children}</main>
         <SiteFooter />
+        <AmbientSwitcher />
       </body>
     </html>
   );
