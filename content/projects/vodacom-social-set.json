@@ -1,11 +1,11 @@
 {
   "slug": "vodacom-social-set",
-  "title": "Social Motion Set",
-  "category": "commercial",
+  "title": "Social Media Assets",
+  "category": "motion-design",
   "year": 2025,
-  "summary": "A run of fast social spots for Vodacom: device deals, the WhatsApp Channel launch and partner rewards.",
+  "summary": "Digital assets for Vodacom’s social media pages: a device deal, the WhatsApp Channel launch, ‘All you need is love’ and partner rewards.",
   "description": [
-    "A collection of vertical social pieces covering a device deal, the Vodacom WhatsApp Channel announcement, the 'All you need is love' campaign and a partner rewards ad."
+    "A run of short vertical motion pieces made for Vodacom’s own social media pages, covering a device deal, the Vodacom WhatsApp Channel announcement, ‘All you need is love’ and a partner rewards post."
   ],
   "role": [
     "Motion Design"
@@ -22,7 +22,7 @@
   "thumbnail": {
     "type": "image",
     "src": "/media/projects/vodacom-social-set/preview.jpg",
-    "alt": "Four Vodacom social animations side by side",
+    "alt": "Four Vodacom social media assets side by side",
     "width": 1920,
     "height": 1080
   },
@@ -30,7 +30,7 @@
     "type": "video",
     "src": "/media/projects/vodacom-social-set/preview.mp4",
     "poster": "/media/projects/vodacom-social-set/preview.jpg",
-    "alt": "Vodacom social animations side by side",
+    "alt": "Vodacom social media assets side by side",
     "width": 1920,
     "height": 1080,
     "mode": "loop"
@@ -39,7 +39,7 @@
     "type": "video",
     "src": "/media/projects/vodacom-social-set/preview.mp4",
     "poster": "/media/projects/vodacom-social-set/preview.jpg",
-    "alt": "Vodacom social animations side by side",
+    "alt": "Vodacom social media assets side by side",
     "width": 1920,
     "height": 1080,
     "mode": "loop"
