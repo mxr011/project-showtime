@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { site } from "@/content/site";
@@ -8,7 +9,7 @@ import { SplitReveal } from "@/components/motion/SplitReveal";
 import { ClipReveal } from "@/components/motion/ClipReveal";
 import { Reveal } from "@/components/motion/Reveal";
 
-export const metadata: Metadata = { title: "About", description: site.about.lead };
+export const metadata: Metadata = pageMeta({ path: "/about", title: "About", description: site.about.lead });
 
 /** Unique values in first-seen order. */
 const unique = (xs: string[]) => [...new Set(xs)];

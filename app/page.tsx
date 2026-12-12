@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/content/site";
 import { getAllProjects, getFeaturedProjects, categoryLabel } from "@/lib/projects";
@@ -6,6 +7,9 @@ import { Meta } from "@/components/type/Meta";
 import { HomeHero } from "@/components/home/HomeHero";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { SplitReveal } from "@/components/motion/SplitReveal";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata: Metadata = pageMeta({ path: "/", description: site.description });
 
 /**
  * Homepage: identity → showreel → intro → featured → archive → about → contact.
