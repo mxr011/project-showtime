@@ -14,7 +14,7 @@ export const site = {
   description:
     "Portfolio of Marlon Mosadi: motion design, animation, commercial, music visuals and experimental work.",
   /** Optional, e.g. "Johannesburg, South Africa". Empty = hidden. */
-  location: "",
+  location: "Johannesburg, South Africa",
 
   // TODO: final introduction copy
   intro:
@@ -37,7 +37,7 @@ export const site = {
       { label: "Behance", url: "https://www.behance.net/marlonmosadi" },
     ] as { label: string; url: string }[],
     /** Optional, e.g. "Available for freelance from March". Empty = hidden. */
-    availability: "",
+    availability: "Available now for new projects and roles",
   },
 
   nav: [
