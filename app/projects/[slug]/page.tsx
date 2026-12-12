@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getAllProjects, getProject, getAdjacentProjects, categoryLabel } from "@/lib/projects";
 import { Meta } from "@/components/type/Meta";
@@ -19,12 +20,8 @@ export async function generateMetadata(props: PageProps<"/projects/[slug]">): Pr
   const { slug } = await props.params;
   const p = getProject(slug);
   if (!p) return {};
-  const ogImage = p.thumbnail.src.endsWith(".svg") ? [] : [{ url: p.thumbnail.src, width: p.thumbnail.width, height: p.thumbnail.height }];
-  return {
-    title: p.client ? `${p.title} — ${p.client}` : p.title,
-    description: p.summary,
-    openGraph: { title: p.title, description: p.summary, images: ogImage },
-  };
+  const images = p.thumbnail.src.endsWith(".svg") ? undefined : [{ url: p.thumbnail.src, width: p.thumbnail.width, height: p.thumbnail.height, alt: p.thumbnail.alt }];
+  return pageMeta({ path: `/projects/${p.slug}`, title: p.client ? `${p.title} — ${p.client}` : p.title, description: p.summary, images });
 }
 
 /**
@@ -86,7 +83,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
             <ul className="flex flex-wrap gap-6 pt-4">
               {project.links.map((l) => (
                 <li key={l.url}>
-                  <a href={l.url} target="_blank" rel="noopener noreferrer" className="meta link-draw">
+                  <a href={l.url} target="_blank" rel="noopener noreferrer" className="meta link-draw hit-area">
                     {l.label} ↗<span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </li>

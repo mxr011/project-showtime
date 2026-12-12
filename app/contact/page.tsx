@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { site } from "@/content/site";
 import { Meta } from "@/components/type/Meta";
@@ -6,7 +7,7 @@ import { SplitReveal } from "@/components/motion/SplitReveal";
 import { ContactLinks } from "@/components/layout/ContactLinks";
 import { CopyEmail } from "@/components/layout/CopyEmail";
 
-export const metadata: Metadata = { title: "Contact", description: `Get in touch with ${site.name}.` };
+export const metadata: Metadata = pageMeta({ path: "/contact", title: "Contact", description: `Get in touch with ${site.name}.` });
 
 /** Email + profiles only, by design (no form or backend in v1). Empty optional fields are hidden. */
 export default function ContactPage() {
@@ -31,7 +32,7 @@ export default function ContactPage() {
 
       <div className="mt-16 flex flex-wrap items-end justify-between gap-4">
         {site.location ? <Meta>{site.location}</Meta> : <span />}
-        <Link href="/work" className="meta link-draw text-bone">
+        <Link href="/work" className="meta link-draw hit-area text-bone">
           Selected work →
         </Link>
       </div>

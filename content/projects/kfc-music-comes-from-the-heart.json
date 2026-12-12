@@ -30,6 +30,7 @@
   "preview": {
     "type": "video",
     "src": "/media/projects/kfc-music-comes-from-the-heart/preview.mp4",
+    "mobileSrc": "/media/projects/kfc-music-comes-from-the-heart/preview-mobile.mp4",
     "poster": "/media/projects/kfc-music-comes-from-the-heart/preview.jpg",
     "alt": "KFC × 25K animations side by side",
     "width": 1920,
@@ -39,6 +40,7 @@
   "hero": {
     "type": "video",
     "src": "/media/projects/kfc-music-comes-from-the-heart/preview.mp4",
+    "mobileSrc": "/media/projects/kfc-music-comes-from-the-heart/preview-mobile.mp4",
     "poster": "/media/projects/kfc-music-comes-from-the-heart/preview.jpg",
     "alt": "KFC × 25K animations side by side",
     "width": 1920,

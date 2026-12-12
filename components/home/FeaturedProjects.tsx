@@ -32,7 +32,7 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
           const l = LAYOUTS[i % LAYOUTS.length];
           return (
             <article key={p.slug} className={l.col}>
-              <Link href={`/projects/${p.slug}`} className="group block" aria-label={`${p.title}: ${categoryLabel(p.category)}, ${p.year}`}>
+              <Link href={`/projects/${p.slug}`} className="group block">
                 <div className="mb-3 flex items-baseline justify-between">
                   <Meta>
                     {String(i + 1).padStart(2, "0")} / {total}
@@ -42,8 +42,9 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
                   </Meta>
                 </div>
 
+                {/* Named by the visible title and metadata; the media would only repeat it. */}
                 <ClipReveal className={`relative bg-surface ${l.aspect}`}>
-                  <div className="absolute inset-0 transition-transform duration-(--duration-slow) ease-(--ease-out-expo) group-hover:scale-[1.03] group-focus-visible:scale-[1.03]">
+                  <div aria-hidden="true" className="absolute inset-0 transition-transform duration-(--duration-slow) ease-(--ease-out-expo) group-hover:scale-[1.03] group-focus-visible:scale-[1.03]">
                     {p.preview ? (
                       <LazyVideo media={p.preview} className="absolute inset-0" />
                     ) : (

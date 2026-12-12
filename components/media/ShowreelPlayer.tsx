@@ -51,11 +51,17 @@ export function ShowreelControls({ video, className = "" }: { video: HTMLVideoEl
 
   return (
     <div className={`flex gap-2 ${className}`} role="group" aria-label="Showreel controls">
-      <ReelButton onClick={togglePlay} pressed={!playing} label={playing ? "Pause showreel" : "Play showreel"}>
-        <span className="inline-block min-w-[6ch] whitespace-nowrap text-left">{playing ? "Pause" : "Play"}</span>
+      <ReelButton onClick={togglePlay}>
+        <span className="inline-block min-w-[6ch] whitespace-nowrap text-left">
+          {playing ? "Pause" : "Play"}
+          <span className="sr-only"> showreel</span>
+        </span>
       </ReelButton>
-      <ReelButton onClick={toggleSound} pressed={!muted} label={muted ? "Turn sound on" : "Turn sound off"} accent={!muted}>
-        <span className="inline-block min-w-[10ch] whitespace-nowrap text-left">Sound {muted ? "off" : "on"}</span>
+      <ReelButton onClick={toggleSound} accent={!muted}>
+        <span className="inline-block min-w-[10ch] whitespace-nowrap text-left">
+          Sound {muted ? "off" : "on"}
+          <span className="sr-only">{muted ? ", turn sound on" : ", turn sound off"}</span>
+        </span>
         <SoundBars active={!muted && playing} />
       </ReelButton>
     </div>
@@ -74,22 +80,18 @@ function setSound(el: HTMLVideoElement, on: boolean) {
 function ReelButton({
   children,
   onClick,
-  pressed,
-  label,
   accent = false,
 }: {
   children: ReactNode;
   onClick: () => void;
-  pressed: boolean;
-  label: string;
   accent?: boolean;
 }) {
+  // The visible text is the accessible name (WCAG 2.5.3); it already states the current state,
+  // so no aria-pressed (a changing label plus a pressed state would announce the state twice).
   return (
     <button
       type="button"
       onClick={onClick}
-      aria-pressed={pressed}
-      aria-label={label}
       className={`meta flex items-center gap-2 px-3 py-2 transition-colors duration-(--duration-fast) ${
         accent ? "bg-signal text-carbon" : "bg-carbon/85 text-bone hover:bg-bone hover:text-carbon"
       }`}

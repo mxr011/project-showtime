@@ -184,6 +184,17 @@
   }
 }
 
+/* Small standalone controls: invisible tap area of at least 24px (WCAG 2.5.8), ~40px for
+   one-line meta links, without moving anything. Keep 1rem+ between neighbours. */
+@utility hit-area {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -0.75rem -0.5rem;
+  }
+}
+
 @utility sr-only-focusable {
   position: absolute;
   width: 1px;

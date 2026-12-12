@@ -29,6 +29,7 @@
   "preview": {
     "type": "video",
     "src": "/media/projects/vodacom-social-set/preview.mp4",
+    "mobileSrc": "/media/projects/vodacom-social-set/preview-mobile.mp4",
     "poster": "/media/projects/vodacom-social-set/preview.jpg",
     "alt": "Vodacom social media assets side by side",
     "width": 1920,
@@ -38,6 +39,7 @@
   "hero": {
     "type": "video",
     "src": "/media/projects/vodacom-social-set/preview.mp4",
+    "mobileSrc": "/media/projects/vodacom-social-set/preview-mobile.mp4",
     "poster": "/media/projects/vodacom-social-set/preview.jpg",
     "alt": "Vodacom social media assets side by side",
     "width": 1920,

@@ -19,18 +19,41 @@ const isCategory = (v: string | null): v is CategorySlug => CATEGORIES.some((c) 
  * /work archive: category filter (synced to ?category=), grid and index views.
  * The full list is server-rendered; filtering is client-side over static data.
  */
+/**
+ * Pre-paint filter for ?category= (keeps the page static without a layout shift):
+ * this inline script marks <html> before the list paints, and the CSS below hides other
+ * categories at once. React then applies the same filter and the mark is removed, so it
+ * never interferes with later filter changes. Without JS the full list shows.
+ */
+const PREPAINT_FILTER = `(function(){try{var q=new URLSearchParams(location.search).get("category");if(q&&/^[a-z-]+$/.test(q))document.documentElement.setAttribute("data-work-filter",q)}catch(e){}})()`;
+const PREPAINT_CSS = CATEGORIES.map(
+  (c) => `html[data-work-filter="${c.slug}"] [data-card-category]:not([data-card-category="${c.slug}"]){display:none}`,
+).join("");
+
 export function WorkArchive({ projects }: { projects: Project[] }) {
   const [category, setCategory] = useState<FilterValue>("all");
   const [view, setView] = useState<View>("grid");
   const [hovered, setHovered] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const pendingFilter = useRef<FilterValue | null>(null);
 
   // Read the initial filter from the URL once (keeps the page fully static).
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get("category");
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing from an external source (the URL) on mount
-    if (isCategory(q)) setCategory(q);
+    if (isCategory(q)) {
+      pendingFilter.current = q;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing from an external source (the URL) on mount
+      setCategory(q);
+    } else document.documentElement.removeAttribute("data-work-filter");
   }, []);
+
+  // Once React renders the filtered list, hand control back from the pre-paint CSS.
+  useEffect(() => {
+    if (pendingFilter.current && category === pendingFilter.current) {
+      pendingFilter.current = null;
+      document.documentElement.removeAttribute("data-work-filter");
+    }
+  }, [category]);
 
   const select = (v: FilterValue) => {
     setCategory(v);
@@ -67,6 +90,8 @@ export function WorkArchive({ projects }: { projects: Project[] }) {
 
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: PREPAINT_FILTER }} />
+      <style dangerouslySetInnerHTML={{ __html: PREPAINT_CSS }} />
       <div className="mt-10 flex flex-col gap-6 border-t hairline pt-6 md:flex-row md:items-start md:justify-between">
         <CategoryFilter options={options} value={category} onChange={select} />
         <div role="group" aria-label="Layout" className="flex gap-4">
@@ -93,7 +118,7 @@ export function WorkArchive({ projects }: { projects: Project[] }) {
         {view === "grid" ? (
           <ul className="grid gap-x-(--spacing-gutter) gap-y-16 md:grid-cols-2 lg:grid-cols-3">
             {visible.map((p, i) => (
-              <li key={p.slug} data-item>
+              <li key={p.slug} data-item data-card-category={p.category}>
                 <ProjectCard project={p} index={i} priority={i < 3} />
               </li>
             ))}
@@ -102,7 +127,7 @@ export function WorkArchive({ projects }: { projects: Project[] }) {
           <div className="grid-editorial">
             <ul className="col-span-4 border-t hairline md:col-span-8 lg:col-span-8" onPointerLeave={() => setHovered(null)}>
               {visible.map((p, i) => (
-                <li key={p.slug} data-item className="border-b hairline">
+                <li key={p.slug} data-item data-card-category={p.category} className="border-b hairline">
                   <Link
                     href={`/projects/${p.slug}`}
                     onPointerEnter={() => setHovered(p.slug)}

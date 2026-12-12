@@ -31,6 +31,7 @@
   "preview": {
     "type": "video",
     "src": "/media/projects/vodacom-brand-manifesto/preview.mp4",
+    "mobileSrc": "/media/projects/vodacom-brand-manifesto/preview-mobile.mp4",
     "poster": "/media/projects/vodacom-brand-manifesto/poster.jpg",
     "alt": "Excerpt from the Vodacom Brand Manifesto",
     "width": 1280,

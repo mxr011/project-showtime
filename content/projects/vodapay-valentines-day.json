@@ -29,6 +29,7 @@
   "preview": {
     "type": "video",
     "src": "/media/projects/vodapay-valentines-day/preview.mp4",
+    "mobileSrc": "/media/projects/vodapay-valentines-day/preview-mobile.mp4",
     "poster": "/media/projects/vodapay-valentines-day/preview.jpg",
     "alt": "VodaPay Valentine’s Day animations side by side",
     "width": 1920,
@@ -38,6 +39,7 @@
   "hero": {
     "type": "video",
     "src": "/media/projects/vodapay-valentines-day/preview.mp4",
+    "mobileSrc": "/media/projects/vodapay-valentines-day/preview-mobile.mp4",
     "poster": "/media/projects/vodapay-valentines-day/preview.jpg",
     "alt": "VodaPay Valentine’s Day animations side by side",
     "width": 1920,

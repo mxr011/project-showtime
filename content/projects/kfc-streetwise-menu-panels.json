@@ -30,6 +30,7 @@
   "preview": {
     "type": "video",
     "src": "/media/projects/kfc-streetwise-menu-panels/preview.mp4",
+    "mobileSrc": "/media/projects/kfc-streetwise-menu-panels/preview-mobile.mp4",
     "poster": "/media/projects/kfc-streetwise-menu-panels/thumb.jpg",
     "alt": "KFC Streetwise menu panel animation",
     "width": 1280,

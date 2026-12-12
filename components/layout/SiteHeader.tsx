@@ -16,7 +16,7 @@ export function SiteHeader({ projects }: { projects: IndexProject[] }) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 mix-blend-difference">
       <div className="wrap flex h-(--header-h) items-center justify-between">
-        <Link href="/" className="meta text-bone" aria-label={`${site.name}: home`}>
+        <Link href="/" className="meta hit-area text-bone" aria-label={`${site.name}: home`}>
           {site.name}
         </Link>
         <div className="flex items-center gap-6 md:gap-10">
@@ -27,7 +27,7 @@ export function SiteHeader({ projects }: { projects: IndexProject[] }) {
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className="meta link-draw text-bone aria-[current=page]:bg-size-[100%_1px]"
+                    className="meta link-draw hit-area text-bone aria-[current=page]:bg-size-[100%_1px]"
                   >
                     {item.label}
                   </Link>

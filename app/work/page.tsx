@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { getAllProjects } from "@/lib/projects";
+import { pageMeta } from "@/lib/seo";
 import { Meta } from "@/components/type/Meta";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { WorkArchive } from "@/components/work/WorkArchive";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/work",
   title: "Work",
   description: "Archive of motion design, commercial, music and experimental projects.",
-};
+});
 
 export default function WorkPage() {
   const projects = getAllProjects();
