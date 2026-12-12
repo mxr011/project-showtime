@@ -12,6 +12,12 @@
     "Motion Design"
   ],
   "client": "Wimpy × Engen",
+  "credits": [
+    {
+      "role": "Agency",
+      "name": "Boomtown"
+    }
+  ],
   "featured": false,
   "order": 50,
   "thumbnail": {

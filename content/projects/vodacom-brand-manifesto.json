@@ -3,15 +3,22 @@
   "title": "Brand Manifesto",
   "category": "commercial",
   "year": 2025,
-  "summary": "A brand film for Vodacom about what happens when we connect.",
+  "summary": "An internal manifesto film for Vodacom’s brand launch: an edit-led piece about what happens when we connect.",
   "description": [
-    "A 97-second manifesto film moving through everyday South African moments, from home workouts to taxi ranks at night, tied together by a single line: when we connect.",
-    "Delivered as a 16:9 film."
+    "Made for Vodacom’s in-house launch of its brand manifesto. A 97-second film cut from everyday South African moments, from home workouts to taxi ranks at night, tied together by a single line: when we connect.",
+    "Led by the edit, with motion design for the type and graphic moments. Delivered as a 16:9 film."
   ],
   "role": [
+    "Video Editing",
     "Motion Design"
   ],
   "client": "Vodacom",
+  "credits": [
+    {
+      "role": "Agency",
+      "name": "Ogilvy"
+    }
+  ],
   "featured": true,
   "order": 10,
   "thumbnail": {

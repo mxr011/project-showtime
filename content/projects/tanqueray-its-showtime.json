@@ -12,6 +12,12 @@
     "Motion Design"
   ],
   "client": "Tanqueray",
+  "credits": [
+    {
+      "role": "Agency",
+      "name": "Ogilvy"
+    }
+  ],
   "featured": true,
   "order": 30,
   "thumbnail": {

@@ -12,6 +12,12 @@
     "Motion Design"
   ],
   "client": "KFC",
+  "credits": [
+    {
+      "role": "Agency",
+      "name": "Ogilvy"
+    }
+  ],
   "featured": true,
   "order": 20,
   "thumbnail": {

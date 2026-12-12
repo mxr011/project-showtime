@@ -11,6 +11,12 @@
     "Motion Design"
   ],
   "client": "Vodacom",
+  "credits": [
+    {
+      "role": "Agency",
+      "name": "Ogilvy"
+    }
+  ],
   "featured": false,
   "order": 100,
   "thumbnail": {

@@ -39,8 +39,12 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
   const hero = project.hero;
   const heroIsPortrait = hero.width / hero.height < 1;
 
+  // An "Agency" credit is promoted to the facts list; the rest stay under Credits.
+  const agency = project.credits?.find((c) => c.role === "Agency");
+  const credits = project.credits?.filter((c) => c !== agency) ?? [];
   const facts: [string, string][] = [
     ...(project.client ? ([["Client", project.client]] as [string, string][]) : []),
+    ...(agency ? ([["Agency", agency.name]] as [string, string][]) : []),
     ["Category", categoryLabel(project.category)],
     ["Year", String(project.year)],
     ["Role", project.role.join(", ")],
@@ -94,13 +98,13 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
 
       {project.gallery?.length ? <ProjectGallery items={project.gallery} /> : null}
 
-      {project.credits?.length ? (
+      {credits.length ? (
         <section className="wrap grid-editorial mt-(--spacing-section)" aria-labelledby="credits">
           <Meta as="h2" id="credits" className="col-span-4 md:col-span-3 lg:col-span-4">
             Credits
           </Meta>
           <dl className="col-span-4 mt-6 grid grid-cols-2 gap-y-3 md:col-span-5 md:mt-0 lg:col-span-7 lg:col-start-6">
-            {project.credits.map((c, i) => (
+            {credits.map((c, i) => (
               <div key={i} className="contents">
                 <Meta as="dt">{c.role}</Meta>
                 <dd>
