@@ -27,7 +27,7 @@ export default function HomePage() {
       <HomeHero name={site.name} kicker={site.kicker} reel={site.showreel} />
 
       <div className="relative z-10 bg-carbon [clip-path:inset(0)] md:-mt-[100svh]">
-        {/* PROTOTYPE: same field inside the curtain (it is opaque so it can cover the reel). */}
+        {/* The background field again, clipped to this layer: it is opaque so it can cover the reel. */}
         <AmbientField className="-z-10" />
         {/* 3. Introduction */}
         <section className="wrap grid-editorial gap-y-6 pt-(--spacing-section) pb-(--spacing-section)" aria-label="Introduction">

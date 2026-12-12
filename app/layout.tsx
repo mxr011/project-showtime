@@ -4,7 +4,7 @@ import { site, siteUrl } from "@/content/site";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { getAllProjects } from "@/lib/projects";
-import { AmbientField, AmbientSwitcher } from "@/components/motion/AmbientField";
+import { AmbientField } from "@/components/motion/AmbientField";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -51,7 +51,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader projects={indexProjects} />
         <main id="main">{children}</main>
         <SiteFooter />
-        <AmbientSwitcher />
       </body>
     </html>
   );
