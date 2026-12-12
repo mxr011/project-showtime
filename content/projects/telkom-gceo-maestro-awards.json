@@ -1,0 +1,62 @@
+{
+  "slug": "telkom-gceo-maestro-awards",
+  "title": "GCEO Maestro Awards",
+  "category": "commercial",
+  "year": 2026,
+  "client": "Telkom",
+  "summary": "A case-study film for BlackSwan on the Telkom GCEO Maestro Awards: event footage, photography and the show’s own animation cut into one story.",
+  "description": [
+    "BlackSwan hosted the GCEO conference and Maestro Awards for Telkom and other chief executives at the end of 2025. For BlackSwan’s website, Marlon built the case-study film from the existing material: event and arrivals footage, stage photography, the show’s animated identity and a recorded voice-over.",
+    "Working from the art director’s storyboard, he animated and edited the piece through three rounds of feedback, closing on end titles over a photo collage that list what BlackSwan delivered."
+  ],
+  "role": [
+    "Animation",
+    "Video Editing"
+  ],
+  "credits": [
+    {
+      "role": "Agency",
+      "name": "BlackSwan"
+    },
+    {
+      "role": "Art Director",
+      "name": "Tsepo Makate"
+    },
+    {
+      "role": "Account Manager",
+      "name": "Bokamoso Nake"
+    }
+  ],
+  "featured": false,
+  "order": 35,
+  "thumbnail": {
+    "type": "image",
+    "src": "/media/projects/telkom-gceo-maestro-awards/poster.jpg",
+    "alt": "GCEO Maestro 25 Awards on stage",
+    "width": 1920,
+    "height": 1080
+  },
+  "preview": {
+    "type": "video",
+    "src": "/media/projects/telkom-gceo-maestro-awards/preview.mp4",
+    "mobileSrc": "/media/projects/telkom-gceo-maestro-awards/preview-mobile.mp4",
+    "poster": "/media/projects/telkom-gceo-maestro-awards/poster.jpg",
+    "alt": "GCEO Maestro Awards case film excerpt",
+    "width": 1280,
+    "height": 720,
+    "mode": "loop"
+  },
+  "hero": {
+    "type": "video",
+    "src": "/media/projects/telkom-gceo-maestro-awards/film.mp4",
+    "mobileSrc": "/media/projects/telkom-gceo-maestro-awards/film-mobile.mp4",
+    "poster": "/media/projects/telkom-gceo-maestro-awards/poster.jpg",
+    "alt": "Telkom GCEO Maestro Awards case-study film for BlackSwan, with sound",
+    "width": 1280,
+    "height": 720,
+    "mode": "film"
+  },
+  "tags": [
+    "review-pending"
+  ]
+}
