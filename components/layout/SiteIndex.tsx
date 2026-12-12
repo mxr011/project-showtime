@@ -41,7 +41,7 @@ export function SiteIndex({ projects, isActive }: { projects: IndexProject[]; is
     tl.current = gsap
       .timeline({ paused: true })
       .fromTo(dialog.current, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: duration.slow, ease: ease.inOut })
-      .fromTo("[data-rise]", { yPercent: 110 }, { yPercent: 0, duration: duration.slow, ease: ease.out, stagger: stagger.base }, "-=0.35")
+      .fromTo("[data-rise]", { yPercent: 150 }, { yPercent: 0, duration: duration.slow, ease: ease.out, stagger: stagger.base }, "-=0.35")
       .fromTo("[data-fade]", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: duration.base, ease: ease.soft, stagger: stagger.tight }, "<0.1");
     return () => {
       tl.current = null;
@@ -138,7 +138,7 @@ export function SiteIndex({ projects, isActive }: { projects: IndexProject[]; is
               <ul>
                 {nav.map((item) => (
                   <li key={item.href}>
-                    <span className="split-mask">
+                    <span className="split-mask text-display leading-[1.05]">
                     <Link
                       href={item.href}
                       onClick={hide}

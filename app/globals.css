@@ -233,9 +233,18 @@
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  /* room for descenders under tight display line-heights */
-  padding-bottom: 0.12em;
-  margin-bottom: -0.12em;
+  /* Room for ink outside the line box: display line-heights (0.8–0.95) are shorter than
+     the glyphs, so descenders (g, y, p) and tall marks (’, accents) would be cut. The
+     negative margins keep the layout exactly as before. Units start 150% down (below
+     this taller mask) so nothing peeks through before the reveal. */
+  padding-top: 0.1em;
+  margin-top: -0.1em;
+  padding-bottom: 0.32em;
+  margin-bottom: -0.32em;
+  /* Heavy, expanded Archivo draws round letters (g, e, o, s) slightly past their advance
+     width, so the mask also gets side room. Masks may overlap; each clips only its own glyph. */
+  padding-inline: 0.12em;
+  margin-inline: -0.12em;
 }
 
 .split-unit {
@@ -247,7 +256,7 @@
    The fallback animation reveals the text if JS never takes over. */
 @media (prefers-reduced-motion: no-preference) {
   .js [data-split-pending] .split-unit {
-    transform: translateY(110%);
+    transform: translateY(150%);
     animation: split-fallback 0.01s linear 2.5s forwards;
   }
 }

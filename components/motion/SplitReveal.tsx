@@ -41,7 +41,7 @@ export function SplitReveal({
     // absorbs the CSS offset as a permanent "y". Same tick, so nothing paints.
     el.removeAttribute("data-split-pending");
     if (reduced) return;
-    gsap.fromTo(units, { y: 0, yPercent: 110 }, {
+    gsap.fromTo(units, { y: 0, yPercent: 150 }, {
       y: 0,
       yPercent: 0,
       duration: by === "chars" ? duration.cinematic : duration.slow,
