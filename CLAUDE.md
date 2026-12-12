@@ -128,9 +128,12 @@ Media types: `image {src, alt, width, height}` · `video {src, mobileSrc?, poste
 
 ## Deployment
 
-- Repo: independent GitHub repository **`project-showtime`**. Vercel: a **separate** project on the existing account, Next.js preset, default build (`next build`). Initially the Vercel-provided `*.vercel.app` URL.
+- Repo: **https://github.com/mxr011/project-showtime** (public). Vercel: separate project **`project-showtime`** in the **MXR World** team (imported via the dashboard), Next.js preset, default build (`next build`). Initially the Vercel-provided `*.vercel.app` URL.
 - Env: `NEXT_PUBLIC_SITE_URL` (optional; otherwise `VERCEL_PROJECT_PRODUCTION_URL` is used for metadata/sitemap).
-- Flow: feature branch → `npm run check && npm run build` → push → Vercel preview deployment → review → merge to `main` → production. **Production deploys require explicit approval.**
+- **`main` = production.** Vercel deploys every push to `main` to production automatically, so:
+  - **Never commit or push directly to `main`.** All work happens on branches (`phase-2/...`, `content/<slug>`, `fix/...`).
+  - Flow: branch → `npm run check && npm run build` → push branch → Vercel **preview** deployment → review → **merge to `main` only with explicit approval** (that merge *is* the production deploy).
+- The Vercel MCP connector can read the team but gets 403 on project creation; project-level setup is done by Marlon in the dashboard.
 - Never link, modify or redeploy the MXR World project.
 
 ## Phases
