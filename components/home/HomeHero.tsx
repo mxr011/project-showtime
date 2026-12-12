@@ -43,39 +43,58 @@ export function HomeHero({ name, kicker, reel }: { name: string; kicker: string;
 
       // Load: restrained entrance after the name starts rising.
       gsap.from(q(".hero-reel-inner"), { autoAlpha: 0, scale: 1.08, duration: duration.cinematic, ease: ease.out, delay: 0.35 });
-      gsap.from(q(".hero-kicker, .hero-controls"), { autoAlpha: 0, duration: duration.slow, ease: ease.soft, delay: 0.9 });
+      gsap.from(q(".hero-kicker, .hero-controls, .hero-frame-ui"), { autoAlpha: 0, duration: duration.slow, ease: ease.soft, delay: 0.9 });
 
-      // Geometry, measured untransformed (offsets ignore transforms) and again on refresh.
+      // Geometry (px), measured untransformed (offsets ignore transforms) and again on refresh.
+      // The window sits on the grid: right edge on the gutter, left edge on the centre line,
+      // top just under the controls row, bottom GAP above the name.
       const stage = root.current!.firstElementChild as HTMLElement;
       const identity = q(".hero-identity")[0] as HTMLElement;
       const kicker = q(".hero-kicker")[0] as HTMLElement;
-      const TOP = 12;
+      const frame = q(".hero-frame")[0] as HTMLElement;
+      const reelEl = q(".hero-reel")[0] as HTMLElement;
+      const tc = q(".hero-timecode")[0] as HTMLElement | undefined;
+      if (!stage || !identity || !kicker || !frame || !reelEl) return;
       const GAP = 32;
-      let H = 0;
-      let nameTop = 0;
-      let bottom0 = 50;
+      const g = { W: 0, H: 0, nameTop: 0, t: 0, r: 0, b: 0, l: 0 };
       const measure = () => {
-        H = stage.clientHeight;
-        nameTop = identity.offsetTop + kicker.offsetTop;
-        // window ends GAP above the kicker, but stays at least 20% tall on short screens
-        bottom0 = Math.min(100 - TOP - 20, ((H - nameTop + GAP) / H) * 100);
+        g.W = stage.clientWidth;
+        g.H = stage.clientHeight;
+        g.nameTop = identity.offsetTop + kicker.offsetTop;
+        g.r = parseFloat(getComputedStyle(identity).paddingRight) || 32;
+        g.l = g.W / 2;
+        // identity's top padding is header + 4rem: the frame's label row then shares the
+        // controls' row (controls render only once the video exists, so they can't be measured)
+        g.t = (parseFloat(getComputedStyle(identity).paddingTop) || 128) - 8;
+        // stays at least 22% of the stage tall on short screens
+        g.b = Math.min(g.H - g.nameTop + GAP, g.H - g.t - g.H * 0.22);
       };
       measure();
       ScrollTrigger.addEventListener("refreshInit", measure);
+      gsap.set(frame, { display: "block" });
 
       const open = { p: 0 };
-      const reelEl = q(".hero-reel")[0] as HTMLElement;
       const ease2 = gsap.parseEase("power2.inOut");
       const apply = () => {
         const e = ease2(open.p);
-        const t = TOP * (1 - e);
-        const b = bottom0 * (1 - e);
-        reelEl.style.clipPath = `inset(${t}% ${5 * (1 - e)}% ${b}% ${46 * (1 - e)}%)`;
-        const edge = H * (1 - b / 100);
-        gsap.set(identity, { y: Math.max(0, edge + GAP - nameTop) });
+        const k = 1 - e;
+        const t = g.t * k, r = g.r * k, b = g.b * k, l = g.l * k;
+        reelEl.style.clipPath = `inset(${t}px ${r}px ${b}px ${l}px)`;
+        gsap.set(frame, { left: l, top: t, width: g.W - l - r, height: g.H - t - b, autoAlpha: gsap.utils.clamp(0, 1, 1 - (e - 0.45) / 0.4) });
+        gsap.set(identity, { y: Math.max(0, g.H - b + GAP - g.nameTop) });
       };
       apply();
       ScrollTrigger.addEventListener("refresh", apply);
+
+      // Live timecode in the frame label (25 fps), only while the frame is visible.
+      const p2 = (n: number) => String(Math.floor(n)).padStart(2, "0");
+      const tick = () => {
+        const v = videoRef.current;
+        if (!v || !tc || open.p > 0.9) return;
+        const s = v.currentTime;
+        tc.textContent = `${p2(s / 3600)}:${p2((s / 60) % 60)}:${p2(s % 60)}:${p2((s % 1) * 25)}`;
+      };
+      gsap.ticker.add(tick);
 
       // Scroll: one scrubbed timeline across the stuck range of the section.
       const fade = { v: 1 };
@@ -101,6 +120,7 @@ export function HomeHero({ name, kicker, reel }: { name: string; kicker: string;
       return () => {
         ScrollTrigger.removeEventListener("refreshInit", measure);
         ScrollTrigger.removeEventListener("refresh", apply);
+        gsap.ticker.remove(tick);
         reelEl.style.clipPath = "";
       };
     });
@@ -122,6 +142,19 @@ export function HomeHero({ name, kicker, reel }: { name: string; kicker: string;
         <div className="hero-reel relative order-2 aspect-video w-full origin-center md:absolute md:inset-0 md:aspect-auto">
           <div className="hero-reel-inner h-full w-full">
             <ShowreelPlayer media={reel} onElement={onElement} />
+          </div>
+        </div>
+
+        {/* Monitor frame around the windowed reel (desktop + motion only; positioned by GSAP). */}
+        <div aria-hidden="true" className="hero-frame pointer-events-none absolute z-10 hidden">
+          <div className="absolute inset-0 outline outline-1 -outline-offset-1 outline-bone/35" />
+          {["-top-1 -left-1", "-top-1 -right-1", "-bottom-1 -left-1", "-right-1 -bottom-1"].map((c) => (
+            <span key={c} className={`hero-frame-ui absolute size-2 border border-bone/70 bg-carbon ${c}`} />
+          ))}
+          <div className="hero-frame-ui absolute bottom-full left-0 mb-2.5 flex items-center gap-3">
+            <span className="size-1.5 rounded-full bg-signal" />
+            <span className="meta text-bone">Showreel</span>
+            <span className="hero-timecode meta text-concrete tabular-nums">00:00:00:00</span>
           </div>
         </div>
 
