@@ -43,7 +43,7 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
                 </div>
 
                 {/* Named by the visible title and metadata; the media would only repeat it. */}
-                <ClipReveal className={`relative bg-surface ${l.aspect}`}>
+                <ClipReveal draw className={`relative bg-surface ${l.aspect}`}>
                   <div aria-hidden="true" className="absolute inset-0 transition-transform duration-(--duration-slow) ease-(--ease-out-expo) group-hover:scale-[1.03] group-focus-visible:scale-[1.03]">
                     {p.preview ? (
                       <LazyVideo media={p.preview} className="absolute inset-0" />

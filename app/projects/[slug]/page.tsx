@@ -6,6 +6,7 @@ import { Meta } from "@/components/type/Meta";
 import { Media } from "@/components/media/Media";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { ClipReveal } from "@/components/motion/ClipReveal";
+import { BuildInspector } from "@/components/project/BuildInspector";
 import { ProjectGallery } from "@/components/project/ProjectGallery";
 import { NextProject } from "@/components/project/NextProject";
 
@@ -58,9 +59,17 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
       </header>
 
       <div className="wrap">
-        <ClipReveal className={heroIsPortrait ? "mx-auto max-w-md" : ""}>
-          <Media media={hero} priority sizes={heroIsPortrait ? "28rem" : "(min-width: 120rem) 120rem, 100vw"} />
-        </ClipReveal>
+        {hero.type === "embed" ? (
+          <ClipReveal draw className={heroIsPortrait ? "mx-auto max-w-md" : ""}>
+            <Media media={hero} priority sizes={heroIsPortrait ? "28rem" : "(min-width: 120rem) 120rem, 100vw"} />
+          </ClipReveal>
+        ) : (
+          <BuildInspector className={heroIsPortrait ? "mx-auto max-w-md" : ""}>
+            <ClipReveal draw>
+              <Media media={hero} priority sizes={heroIsPortrait ? "28rem" : "(min-width: 120rem) 120rem, 100vw"} />
+            </ClipReveal>
+          </BuildInspector>
+        )}
       </div>
 
       <section className="wrap grid-editorial gap-y-10 py-(--spacing-section)">

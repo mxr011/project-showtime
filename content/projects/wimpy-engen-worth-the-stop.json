@@ -18,8 +18,8 @@
       "name": "Boomtown"
     }
   ],
-  "featured": false,
-  "order": 50,
+  "featured": true,
+  "order": 20,
   "thumbnail": {
     "type": "image",
     "src": "/media/projects/wimpy-engen-worth-the-stop/thumb.jpg",

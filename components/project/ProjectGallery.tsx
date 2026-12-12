@@ -43,7 +43,7 @@ export function ProjectGallery({ items }: { items: MediaT[] }) {
             const lone = row.length === 1 && !isWide(m);
             return (
               <figure key={i} style={{ flex: share }} className={`min-w-0 ${lone ? "mx-auto w-full max-w-md" : ""} ${row.length % 2 === 1 && i === row.length - 1 && row.length > 1 ? "col-span-2 w-[calc(50%-var(--spacing-gutter)/2)] justify-self-center md:w-auto" : ""}`}>
-                <ClipReveal>
+                <ClipReveal draw>
                   <Media media={m} sizes={sizes} />
                 </ClipReveal>
                 {m.caption && <Meta as="figcaption" className="mt-3 block">{m.caption}</Meta>}

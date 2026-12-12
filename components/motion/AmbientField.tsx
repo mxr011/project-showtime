@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 /**
- * The living background: a graph-editor field. A faint value grid, three speed curves that
- * slowly breathe, and a playhead crossing the screen every 48 s. Slow and quiet on purpose:
- * the work stays the focal point, but no text-only view ever sits on dead black.
+ * The living background: a graph-editor field. A faint value grid, speed curves that slowly
+ * breathe, keyframes with eased handles, a frame ruler and a playhead with timecode. Slow and
+ * quiet on purpose: the work stays the focal point, but no text-only view sits on dead black.
+ * Visitors can switch each layer (or the whole field) from the Timeline control; all on by default.
  *
  * - One fixed canvas behind content (place it with a negative z-index in its stacking context).
  * - Every frame is a pure function of the clock, so several instances (behind the page, and
@@ -19,8 +20,8 @@ const T0 = 1_700_000_000_000; // shared epoch so instances agree
 const PLAYHEAD_PERIOD = 48; // seconds per sweep
 const FPS = 25; // timecode on the ruler
 
-// ---- EXPERIMENT: optional extras, toggled from the temporary panel below ----
-export type GraphExtra = "keys" | "ruler" | "scroll" | "signal" | "more";
+// ---- Layers visitors can switch (Timeline control) ----
+export type GraphExtra = "keys" | "ruler" | "scroll" | "signal" | "more" | "off";
 export const GRAPH_EXTRAS: { id: GraphExtra; label: string }[] = [
   { id: "keys", label: "Keyframes" },
   { id: "ruler", label: "Ruler + timecode" },
@@ -29,12 +30,17 @@ export const GRAPH_EXTRAS: { id: GraphExtra; label: string }[] = [
   { id: "more", label: "More curves" },
 ];
 const EXTRAS_KEY = "graph-extras";
-const EXTRAS_EVENT = "graph-extras-change";
+export const EXTRAS_EVENT = "graph-extras-change";
+const DEFAULT_EXTRAS = "keys,ruler,scroll,signal,more";
+export function resetExtras() {
+  localStorage.removeItem(EXTRAS_KEY);
+  window.dispatchEvent(new Event(EXTRAS_EVENT));
+}
 let extras = new Set<GraphExtra>();
-function loadExtras() {
+export function loadExtras() {
   try {
     const q = new URLSearchParams(window.location.search).get("gx");
-    const raw = q ?? localStorage.getItem(EXTRAS_KEY) ?? "";
+    const raw = q ?? localStorage.getItem(EXTRAS_KEY) ?? DEFAULT_EXTRAS;
     if (q !== null) localStorage.setItem(EXTRAS_KEY, q);
     extras = new Set(raw.split(",").filter(Boolean) as GraphExtra[]);
   } catch {}
@@ -44,7 +50,7 @@ export function toggleExtra(id: GraphExtra) {
   const next = new Set(loadExtras());
   if (next.has(id)) next.delete(id);
   else next.add(id);
-  localStorage.setItem(EXTRAS_KEY, [...next].join(","));
+  localStorage.setItem(EXTRAS_KEY, [...next].join(",") || "none");
   window.dispatchEvent(new Event(EXTRAS_EVENT));
 }
 
@@ -156,18 +162,22 @@ function draw(c: CanvasRenderingContext2D, w: number, h: number, t: number) {
     c.beginPath();
     let k = 0;
     for (let x = (w % step) / 2; x < w; x += minor, k++) {
-      const len = k % 5 === 0 ? 10 : 4;
+      const len = k % 5 === 0 ? 6 : 3;
       c.moveTo(Math.round(x) + 0.5, h);
       c.lineTo(Math.round(x) + 0.5, h - len);
     }
     c.stroke();
     c.font = `10px ${monoFont}`;
-    c.fillStyle = `rgba(${BONE},0.16)`;
-    for (let x = (w % step) / 2; x < w; x += step) c.fillText(String(Math.round((x / w) * total)).padStart(4, "0"), Math.round(x) + 4, h - 14);
+    c.font = `9px ${monoFont}`;
+    c.fillStyle = `rgba(${BONE},0.14)`;
+    for (let x = (w % step) / 2; x < w; x += step) c.fillText(String(Math.round((x / w) * total)).padStart(4, "0"), Math.round(x) + 3, h - 3);
+    c.font = `10px ${monoFont}`;
     const f = Math.round(prog * total);
     const tc = [0, 0, Math.floor(f / FPS), f % FPS].map((v) => String(v).padStart(2, "0")).join(":");
     c.fillStyle = `rgba(${head},${extras.has("signal") ? 0.7 : 0.3})`;
-    c.fillText(tc, Math.min(px + 6, w - 76), h - 30);
+    // timecode hangs off the playhead head, above the header's text line
+    const tw = c.measureText(tc).width;
+    c.fillText(tc, px + 8 + tw > w - 4 ? px - 8 - tw : px + 8, 10);
   }
 }
 
@@ -202,6 +212,7 @@ export function AmbientField({ className = "" }: { className?: string }) {
     };
     const render = (t: number) => {
       ctx.clearRect(0, 0, w, h);
+      if (extras.has("off")) return;
       draw(ctx, w, h, t);
     };
     const frame = (now: number) => {
@@ -232,24 +243,4 @@ export function AmbientField({ className = "" }: { className?: string }) {
   }, []);
 
   return <canvas ref={ref} aria-hidden="true" className={`pointer-events-none fixed inset-0 h-svh w-screen ${className}`} />;
-}
-
-/** EXPERIMENT ONLY: temporary panel to mix the graph extras on the real pages. */
-export function GraphExtrasPanel() {
-  const [on, setOn] = useState<Set<GraphExtra>>(new Set());
-  useEffect(() => {
-    const sync = () => setOn(new Set(loadExtras()));
-    sync();
-    window.addEventListener(EXTRAS_EVENT, sync);
-    return () => window.removeEventListener(EXTRAS_EVENT, sync);
-  }, []);
-  return (
-    <div role="group" aria-label="Background experiments" className="meta fixed right-3 bottom-3 z-[70] flex flex-col gap-2 bg-carbon/90 px-3 py-2 text-concrete outline outline-1 outline-line">
-      {GRAPH_EXTRAS.map((x) => (
-        <button key={x.id} type="button" aria-pressed={on.has(x.id)} onClick={() => toggleExtra(x.id)} className={`text-left ${on.has(x.id) ? "text-signal" : "hover:text-bone"}`}>
-          {on.has(x.id) ? "■" : "□"} {x.label}
-        </button>
-      ))}
-    </div>
-  );
 }

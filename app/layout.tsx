@@ -4,7 +4,8 @@ import { site, siteUrl } from "@/content/site";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { getAllProjects } from "@/lib/projects";
-import { AmbientField, GraphExtrasPanel } from "@/components/motion/AmbientField";
+import { AmbientField } from "@/components/motion/AmbientField";
+import { TimelineControl } from "@/components/layout/TimelineControl";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -51,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader projects={indexProjects} />
         <main id="main">{children}</main>
         <SiteFooter />
-        <GraphExtrasPanel />
+        <TimelineControl />
       </body>
     </html>
   );
