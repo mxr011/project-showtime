@@ -1,7 +1,7 @@
 /**
  * Site-wide content: identity, copy, navigation, contact, showreel.
  * Edit copy here; components read from this file and never hard-code text.
- * Values marked TODO are placeholders to replace in Phase 6 (content population).
+ * Optional values left empty ("" or []) are simply not rendered.
  */
 import type { VideoMedia } from "@/lib/content/types";
 
@@ -13,31 +13,29 @@ export const site = {
   tagline: "Motion is the medium. Expression is the identity.",
   description:
     "Portfolio of Marlon Mosadi: motion design, animation, commercial, music visuals and experimental work.",
-  location: "TODO: City, Country",
+  /** Optional, e.g. "Johannesburg, South Africa". Empty = hidden. */
+  location: "",
 
   // TODO: final introduction copy
   intro:
     "I design motion for brands, artists and ideas: typography that moves, images that cut on the beat, and systems that hold their shape at any speed.",
 
   about: {
-    // TODO: final about copy
-    lead: "Motion designer and animator working across commercial, music and experimental image-making.",
+    lead: "I’m Marlon Mosadi, a motion designer and video editor. I make type, image and edit move with intent.",
     body: [
-      "Placeholder paragraph: practice, background and approach.",
-      "Placeholder paragraph: services, collaborators and selected clients.",
+      "I work with agencies including Ogilvy and Boomtown on campaigns for brands such as Vodacom, KFC, Tanqueray and Wimpy: commercials, in-store screens and the social feeds where most people actually watch.",
+      "Most of the work is built for motion first: kinetic type, product moments that land on the beat, app walkthroughs and numbers that read at a glance. Some of it is led by the edit, like the film for Vodacom’s brand manifesto launch.",
     ],
-    services: ["Motion Design", "Animation", "Art Direction", "Title Design", "Music Visuals"],
+    services: ["Motion Design", "Video Editing", "Kinetic Typography", "Social & Digital Content", "UI & Data Animation"],
   },
 
   contact: {
-    // TODO: real public contact address and profiles
+    // TODO: real public contact address (Marlon to supply)
     email: "hello@example.com",
-    links: [
-      { label: "Instagram", url: "https://instagram.com/" },
-      { label: "Vimeo", url: "https://vimeo.com/" },
-      { label: "LinkedIn", url: "https://linkedin.com/" },
-    ],
-    availability: "TODO: availability line",
+    /** Public profiles, e.g. { label: "Instagram", url: "https://instagram.com/handle" }. Empty = hidden. */
+    links: [] as { label: string; url: string }[],
+    /** Optional, e.g. "Available for freelance from March". Empty = hidden. */
+    availability: "",
   },
 
   nav: [

@@ -2,6 +2,7 @@ import { site } from "@/content/site";
 
 /** External profile links. Shared by footer, contact and about. */
 export function ContactLinks({ className = "" }: { className?: string }) {
+  if (site.contact.links.length === 0) return null;
   return (
     <ul className={`flex flex-wrap gap-x-6 gap-y-2 ${className}`}>
       {site.contact.links.map((l) => (

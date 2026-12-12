@@ -44,7 +44,7 @@ app/                     Routes (App Router). All statically generated.
   about/ contact/        /about /contact
   sitemap.ts robots.ts not-found.tsx
 components/
-  layout/                SiteHeader, SiteFooter, ContactLinks
+  layout/                SiteHeader (links baseline + SiteIndex), SiteIndex (<dialog> overlay: pages + all projects, hover loops), SiteFooter, ContactLinks, CopyEmail
   home/                  HomeHero (identity → reel → curtain sequence), FeaturedProjects
   media/                 Media (single entry point), LazyVideo, EmbedPlayer, ShowreelPlayer + ShowreelControls
   project/               ProjectCard, CardMedia (thumb + hover preview), ProjectGallery (auto layout from aspect ratios), NextProject
@@ -150,6 +150,6 @@ Media types: `image {src, alt, width, height}` · `video {src, mobileSrc?, poste
 1. Repository setup, architecture, design system: **done**
 2. Homepage + cinematic showreel: **done** (awaiting real reel file)
 3. Project archive + dynamic project pages (CategoryFilter, ProjectGallery, reveals, previews on hover): **done** (real footage in, facts awaiting confirmation: projects tagged `review-pending`)
-4. About, contact, navigation (experimental nav layer over accessible baseline)
+4. About, contact, navigation (experimental nav layer over accessible baseline): **done** (email, socials, location, availability awaiting Marlon; empty values are hidden)
 5. Animation, responsiveness, performance refinement (page transitions, Lighthouse pass)
 6. Content population + deployment (approval required)

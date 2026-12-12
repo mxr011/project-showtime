@@ -3,6 +3,7 @@ import { Archivo, JetBrains_Mono } from "next/font/google";
 import { site, siteUrl } from "@/content/site";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { getAllProjects } from "@/lib/projects";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -33,6 +34,8 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // Minimal project data for the site index (keeps the client payload small).
+  const indexProjects = getAllProjects().map(({ slug, title, client, year, thumbnail, preview }) => ({ slug, title, client, year, thumbnail, preview }));
   return (
     <html lang="en" className={`${archivo.variable} ${jetbrains.variable}`} suppressHydrationWarning>
       <head>
@@ -43,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only-focusable meta top-3 left-3 z-[60] bg-signal px-3 py-2 text-carbon">
           Skip to content
         </a>
-        <SiteHeader />
+        <SiteHeader projects={indexProjects} />
         <main id="main">{children}</main>
         <SiteFooter />
       </body>
