@@ -51,8 +51,8 @@
       "src": "/media/projects/kfc-add-hope/stats-1.mp4",
       "poster": "/media/projects/kfc-add-hope/stats-1.jpg",
       "alt": "KFC Add Hope stats, direction 1",
-      "width": 1280,
-      "height": 1280,
+      "width": 1080,
+      "height": 1080,
       "mode": "film",
       "caption": "Direction 1"
     },
@@ -61,8 +61,8 @@
       "src": "/media/projects/kfc-add-hope/stats-2.mp4",
       "poster": "/media/projects/kfc-add-hope/stats-2.jpg",
       "alt": "KFC Add Hope stats, direction 2",
-      "width": 1280,
-      "height": 1280,
+      "width": 1080,
+      "height": 1080,
       "mode": "film",
       "caption": "Direction 2"
     }

@@ -17,7 +17,8 @@ CARBON="0x101010"
 cmd="${1:-}"; shift || true
 ff() { ffmpeg -nostdin -hide_banner -loglevel error -y "$@"; }
 landscape() { local wh; wh=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$1"); [ "${wh%,*}" -gt "${wh#*,}" ]; }
-fit() { local e="$1"; echo "scale=${e}:${e}:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=lanczos"; }
+# Fit inside an e×e box, never upscaling smaller sources.
+fit() { local e="$1"; echo "scale=w=min(iw\\,${e}):h=min(ih\\,${e}):force_original_aspect_ratio=decrease:force_divisible_by=2:flags=lanczos"; }
 
 case "$cmd" in
   film)
