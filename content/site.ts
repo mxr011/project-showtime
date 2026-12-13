@@ -63,6 +63,25 @@ export const site = {
     height: 1080,
     mode: "loop",
   } satisfies VideoMedia,
+
+  /**
+   * Full-length reel with sound, opened from the hero's "Full reel" button
+   * (the hero keeps the short loop above). Intro and end cards are trimmed off.
+   */
+  fullReel: {
+    /** shown on the button and in the player, m:ss */
+    length: "1:17",
+    media: {
+      type: "video",
+      src: "/media/showreel/showreel-full-1080.mp4",
+      mobileSrc: "/media/showreel/showreel-full-960.mp4",
+      poster: "/media/showreel/showreel-full-poster.jpg",
+      alt: "Full showreel with sound: a montage of selected motion design and animation work",
+      width: 1920,
+      height: 1080,
+      mode: "film",
+    } satisfies VideoMedia,
+  },
 } as const;
 
 /** Canonical public address. Update when the production domain changes. */

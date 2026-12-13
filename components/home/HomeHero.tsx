@@ -9,6 +9,7 @@ import { duration, ease } from "@/lib/motion";
 import { Meta } from "@/components/type/Meta";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { ShowreelPlayer, ShowreelControls } from "@/components/media/ShowreelPlayer";
+import { FullReel } from "@/components/media/FullReel";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,8 +26,22 @@ const DESKTOP_MOTION = "(min-width: 48rem) and (prefers-reduced-motion: no-prefe
  *  50 → 100% the next section (pulled up by -100svh on the page) slides over the
  *            stage like a curtain; the reel recedes, dims, and its sound fades out
  * Mobile / reduced motion: no pinning or scrubbing, identity then a 16:9 reel.
+ *
+ * The hero plays the short ambient loop; "Full reel" opens the long cut with sound
+ * (FullReel). On desktop a cue under the window ("Scroll to expand") tells visitors the
+ * reel opens on scroll; it fades out as soon as they start.
  */
-export function HomeHero({ name, kicker, reel }: { name: string; kicker: string; reel: VideoMedia }) {
+export function HomeHero({
+  name,
+  kicker,
+  reel,
+  fullReel,
+}: {
+  name: string;
+  kicker: string;
+  reel: VideoMedia;
+  fullReel: { media: VideoMedia; length: string };
+}) {
   const root = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [video, setVideo] = useState<HTMLVideoElement | null>(null);
@@ -54,6 +69,7 @@ export function HomeHero({ name, kicker, reel }: { name: string; kicker: string;
       const frame = q(".hero-frame")[0] as HTMLElement;
       const reelEl = q(".hero-reel")[0] as HTMLElement;
       const tc = q(".hero-timecode")[0] as HTMLElement | undefined;
+      const cue = q(".hero-cue")[0] as HTMLElement | undefined;
       if (!stage || !identity || !kicker || !frame || !reelEl) return;
       const GAP = 32;
       const g = { W: 0, H: 0, nameTop: 0, t: 0, r: 0, b: 0, l: 0 };
@@ -82,6 +98,8 @@ export function HomeHero({ name, kicker, reel }: { name: string; kicker: string;
         reelEl.style.clipPath = `inset(${t}px ${r}px ${b}px ${l}px)`;
         gsap.set(frame, { left: l, top: t, width: g.W - l - r, height: g.H - t - b, autoAlpha: gsap.utils.clamp(0, 1, 1 - (e - 0.45) / 0.4) });
         gsap.set(identity, { y: Math.max(0, g.H - b + GAP - g.nameTop) });
+        // the cue has done its job once scrolling starts
+        if (cue) gsap.set(cue, { autoAlpha: gsap.utils.clamp(0, 1, 1 - open.p / 0.08) });
       };
       apply();
       ScrollTrigger.addEventListener("refresh", apply);
@@ -156,12 +174,21 @@ export function HomeHero({ name, kicker, reel }: { name: string; kicker: string;
             <span className="meta text-bone">Showreel</span>
             <span className="hero-timecode meta text-concrete tabular-nums">00:00:00:00</span>
           </div>
+          {/* Scroll cue, mirroring the label: bottom-right, just under the window. */}
+          <div className="hero-cue absolute top-full right-0 mt-2.5">
+            <div className="hero-frame-ui flex items-center gap-3">
+              <span className="meta text-bone">Scroll to expand</span>
+              <span className="relative block h-3.5 w-px overflow-hidden bg-bone/25">
+                <span className="scroll-cue-dot absolute inset-x-0 top-0 block h-1.5 bg-bone" />
+              </span>
+            </div>
+          </div>
         </div>
 
-        <ShowreelControls
-          video={video}
-          className="hero-controls absolute right-(--spacing-gutter) bottom-4 z-20 md:top-[calc(var(--header-h)+1rem)] md:bottom-auto"
-        />
+        <div className="hero-controls absolute right-(--spacing-gutter) bottom-4 z-20 flex gap-2 md:top-[calc(var(--header-h)+1rem)] md:bottom-auto">
+          <ShowreelControls video={video} />
+          <FullReel media={fullReel.media} length={fullReel.length} loop={video} />
+        </div>
       </div>
     </section>
   );

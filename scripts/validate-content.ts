@@ -11,17 +11,19 @@ import { site } from "../content/site.ts";
 
 const report = loadCatalogue();
 
-// Showreel: poster always required; src/mobileSrc optional but must exist if local.
+// Showreels (hero loop + full reel): poster always required; src/mobileSrc optional but must exist if local.
 const reel = site.showreel as { src: string; mobileSrc?: string; poster: string };
 const reelIssues: string[] = [];
-for (const [key, ref] of Object.entries({ poster: reel.poster, src: reel.src, mobileSrc: reel.mobileSrc })) {
-  if (!ref) {
-    if (key === "poster") reelIssues.push("showreel.poster: required");
-    continue;
+for (const [name, r] of [["showreel", reel], ["fullReel.media", site.fullReel.media]] as const) {
+  for (const [key, ref] of Object.entries({ poster: r.poster, src: r.src, mobileSrc: r.mobileSrc })) {
+    if (!ref) {
+      if (key === "poster") reelIssues.push(`${name}.poster: required`);
+      continue;
+    }
+    if (/^https:\/\//.test(ref)) continue;
+    if (!fs.existsSync(path.join(process.cwd(), "public", ref))) reelIssues.push(`${name}.${key}: missing asset public${ref}`);
+    if (path.basename(ref).startsWith("_test-")) reelIssues.push(`${name}.${key}: points at local test media (${ref}), never commit this`);
   }
-  if (/^https:\/\//.test(ref)) continue;
-  if (!fs.existsSync(path.join(process.cwd(), "public", ref))) reelIssues.push(`showreel.${key}: missing asset public${ref}`);
-  if (path.basename(ref).startsWith("_test-")) reelIssues.push(`showreel.${key}: points at local test media (${ref}), never commit this`);
 }
 if (reelIssues.length) report.errors.push({ file: "content/site.ts", issues: reelIssues });
 
@@ -31,4 +33,4 @@ if (report.errors.length) {
 }
 console.log(`\n✔ ${report.projects.length} published project(s) valid${report.drafts.length ? `, ${report.drafts.length} draft(s)` : ""}.`);
 for (const p of report.projects) console.log(`  ${String(p.order).padStart(3)}  /projects/${p.slug}  [${p.category}]${p.featured ? "  ★ featured" : ""}`);
-console.log(`✔ showreel: ${reel.src ? reel.src : "poster only (no src yet)"}\n`);
+console.log(`✔ showreel: ${reel.src ? reel.src : "poster only (no src yet)"} · full reel: ${site.fullReel.media.src} (${site.fullReel.length})\n`);

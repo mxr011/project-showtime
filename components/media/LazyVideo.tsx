@@ -15,6 +15,9 @@ type Props = {
   autoPlay?: boolean;
   /** exposes the element once its source is attached (e.g. showreel sound control) */
   onReady?: (el: HTMLVideoElement) => void;
+  /** share of the element that must be visible to play. Masked videos (the windowed hero
+   *  reel, whose clip-path counts) need a lower value. */
+  visibleThreshold?: number;
 };
 
 const MOBILE_QUERY = "(max-width: 47.99rem)";
@@ -63,7 +66,7 @@ function posterUrl(media: VideoMedia) {
  *   until the visitor presses play
  * – films (with sound, controls) never preload more than metadata until played
  */
-export function LazyVideo({ media, className = "", priority = false, autoPlay = true, onReady }: Props) {
+export function LazyVideo({ media, className = "", priority = false, autoPlay = true, onReady, visibleThreshold = 0.15 }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const isFilm = media.mode === "film";
   const poster = posterUrl(media);
@@ -81,7 +84,7 @@ export function LazyVideo({ media, className = "", priority = false, autoPlay = 
       if (!willAutoplay) return;
       const io = new IntersectionObserver(
         ([entry]) => (entry.isIntersecting ? el.play().catch(() => {}) : el.pause()),
-        { threshold: 0.15 },
+        { threshold: visibleThreshold },
       );
       io.observe(el);
       const onVis = () => document.hidden && el.pause();
@@ -117,7 +120,7 @@ export function LazyVideo({ media, className = "", priority = false, autoPlay = 
       cleanups.forEach((fn) => fn());
       el.pause();
     };
-  }, [media.src, media.mobileSrc, media.mode, priority, autoPlay, onReady]);
+  }, [media.src, media.mobileSrc, media.mode, priority, autoPlay, onReady, visibleThreshold]);
 
   return (
     <video

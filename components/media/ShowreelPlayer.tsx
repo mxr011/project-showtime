@@ -22,7 +22,8 @@ export function ShowreelPlayer({
   const handleReady = useCallback((el: HTMLVideoElement) => onElement?.(el), [onElement]);
   return (
     <div className={`relative h-full w-full ${className}`}>
-      <LazyVideo media={media} priority onReady={handleReady} />
+      {/* plays as soon as any of it shows: in the desktop hero only a small window is visible */}
+      <LazyVideo media={media} priority onReady={handleReady} visibleThreshold={0} />
     </div>
   );
 }
@@ -77,14 +78,17 @@ function setSound(el: HTMLVideoElement, on: boolean) {
   }
 }
 
-function ReelButton({
+export function ReelButton({
   children,
   onClick,
   accent = false,
+  className = "flex",
 }: {
   children: ReactNode;
   onClick: () => void;
   accent?: boolean;
+  /** display class; e.g. "hidden [.js_&]:flex" for a JS-only button */
+  className?: string;
 }) {
   // The visible text is the accessible name (WCAG 2.5.3); it already states the current state,
   // so no aria-pressed (a changing label plus a pressed state would announce the state twice).
@@ -92,7 +96,7 @@ function ReelButton({
     <button
       type="button"
       onClick={onClick}
-      className={`meta flex items-center gap-2 px-3 py-2 transition-colors duration-(--duration-fast) ${
+      className={`meta ${className} items-center gap-2 px-3 py-2 transition-colors duration-(--duration-fast) ${
         accent ? "bg-signal text-carbon" : "bg-carbon/85 text-bone hover:bg-bone hover:text-carbon"
       }`}
     >

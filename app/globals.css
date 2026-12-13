@@ -282,6 +282,19 @@
   }
 }
 
+/* Homepage scroll cue: a mark travelling down a short track (HomeHero). */
+.scroll-cue-dot {
+  animation: scroll-cue 1.6s var(--ease-in-out-quart) infinite;
+}
+@keyframes scroll-cue {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(240%);
+  }
+}
+
 @keyframes sound-bar {
   from {
     transform: scaleY(0.25);
