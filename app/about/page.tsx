@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMeta({ path: "/about", title: "About", des
 const unique = (xs: string[]) => [...new Set(xs)];
 
 /**
- * About: statement → bio → clients/agencies/disciplines → featured strip.
+ * About: statement → portrait + bio → clients/agencies/disciplines → featured strip.
  * Clients and agencies are derived from the project files, so they never drift from the work.
  */
 export default function AboutPage() {
@@ -36,8 +36,20 @@ export default function AboutPage() {
         <SplitReveal text={site.about.lead} by="words" as="h1" trigger="load" className="max-w-[26ch] text-heading display-type text-balance" />
       </section>
 
-      <section className="wrap grid-editorial gap-y-12 py-(--spacing-section)">
-        <Reveal className="col-span-4 space-y-6 md:col-span-6 lg:col-span-6 lg:col-start-4">
+      <section className="wrap grid-editorial items-start gap-y-12 py-(--spacing-section)">
+        {/* Portrait in the left columns, drawn in like a frame dragged out in a design tool. */}
+        <ClipReveal draw className="col-span-3 md:col-span-3 lg:col-span-3">
+          <div className="relative aspect-[2/3] overflow-hidden bg-surface">
+            <Image
+              src={site.about.portrait.src}
+              alt={site.about.portrait.alt}
+              fill
+              sizes="(min-width: 64rem) 25vw, (min-width: 48rem) 37vw, 75vw"
+              className="object-cover"
+            />
+          </div>
+        </ClipReveal>
+        <Reveal className="col-span-4 space-y-6 md:col-span-5 lg:col-span-6 lg:col-start-5">
           {site.about.body.map((p, i) => (
             <p key={i} data-reveal className="text-lead text-pretty text-bone/85">
               {p}

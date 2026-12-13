@@ -3,7 +3,7 @@
  * Edit copy here; components read from this file and never hard-code text.
  * Optional values left empty ("" or []) are simply not rendered.
  */
-import type { VideoMedia } from "@/lib/content/types";
+import type { ImageMedia, VideoMedia } from "@/lib/content/types";
 
 export const site = {
   name: "Marlon Mosadi",
@@ -29,6 +29,14 @@ export const site = {
       "Most of the work is built for motion first: kinetic type, product moments that land on the beat, app walkthroughs and numbers that read at a glance. Some of it is led by the edit, like the film for Vodacom’s brand manifesto launch.",
     ],
     services: ["Motion Design", "Animation", "Video Editing", "Kinetic Typography", "Social & Digital Content", "UI & Data Motion"],
+    /** Portrait beside the bio (2:3). */
+    portrait: {
+      type: "image",
+      src: "/media/about/portrait.jpg",
+      alt: "Marlon Mosadi, arms crossed, in a cream T-shirt against a grey studio backdrop",
+      width: 1440,
+      height: 2160,
+    } satisfies ImageMedia,
   },
 
   contact: {
