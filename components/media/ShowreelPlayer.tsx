@@ -78,17 +78,14 @@ function setSound(el: HTMLVideoElement, on: boolean) {
   }
 }
 
-export function ReelButton({
+function ReelButton({
   children,
   onClick,
   accent = false,
-  className = "flex",
 }: {
   children: ReactNode;
   onClick: () => void;
   accent?: boolean;
-  /** display class; e.g. "hidden [.js_&]:flex" for a JS-only button */
-  className?: string;
 }) {
   // The visible text is the accessible name (WCAG 2.5.3); it already states the current state,
   // so no aria-pressed (a changing label plus a pressed state would announce the state twice).
@@ -96,7 +93,7 @@ export function ReelButton({
     <button
       type="button"
       onClick={onClick}
-      className={`meta ${className} items-center gap-2 px-3 py-2 transition-colors duration-(--duration-fast) ${
+      className={`meta flex items-center gap-2 px-3 py-2 transition-colors duration-(--duration-fast) ${
         accent ? "bg-signal text-carbon" : "bg-carbon/85 text-bone hover:bg-bone hover:text-carbon"
       }`}
     >

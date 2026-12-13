@@ -49,39 +49,33 @@ export const site = {
   ],
 
   /**
-   * Homepage showreel. `src` may be a local compressed MP4 under
-   * /public/media/showreel or an https URL from dedicated video hosting.
-   * Leave `src` empty to show only the poster (e.g. before the reel is ready).
+   * Homepage showreel: the full reel (intro and end cards trimmed), playing muted in the
+   * hero window and opening to full-bleed on scroll; the Sound button turns its audio on.
+   * `src` may be a local compressed MP4 under /public/media/showreel or an https URL.
+   * Leave `src` empty to show only the poster.
    */
   showreel: {
     type: "video",
-    src: "/media/showreel/showreel-1080.mp4",
-    mobileSrc: "/media/showreel/showreel-540.mp4",
-    poster: "/media/showreel/showreel-poster.jpg",
+    src: "/media/showreel/showreel-full-1080.mp4",
+    mobileSrc: "/media/showreel/showreel-full-960.mp4",
+    poster: "/media/showreel/showreel-full-poster.jpg",
     alt: "Showreel: a montage of selected motion design and animation work",
     width: 1920,
     height: 1080,
     mode: "loop",
   } satisfies VideoMedia,
 
-  /**
-   * Full-length reel with sound, opened from the hero's "Full reel" button
-   * (the hero keeps the short loop above). Intro and end cards are trimmed off.
-   */
-  fullReel: {
-    /** shown on the button and in the player, m:ss */
-    length: "1:17",
-    media: {
-      type: "video",
-      src: "/media/showreel/showreel-full-1080.mp4",
-      mobileSrc: "/media/showreel/showreel-full-960.mp4",
-      poster: "/media/showreel/showreel-full-poster.jpg",
-      alt: "Full showreel with sound: a montage of selected motion design and animation work",
-      width: 1920,
-      height: 1080,
-      mode: "film",
-    } satisfies VideoMedia,
-  },
+  /** Short silent reel loop in a small window beside the Work page title (tablet and up). */
+  workReel: {
+    type: "video",
+    src: "/media/showreel/showreel-1080.mp4",
+    mobileSrc: "/media/showreel/showreel-540.mp4",
+    poster: "/media/showreel/showreel-poster.jpg",
+    alt: "Short showreel loop: a montage of selected motion design and animation work",
+    width: 1920,
+    height: 1080,
+    mode: "loop",
+  } satisfies VideoMedia,
 } as const;
 
 /** Canonical public address. Update when the production domain changes. */

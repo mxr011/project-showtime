@@ -9,7 +9,6 @@ import { duration, ease } from "@/lib/motion";
 import { Meta } from "@/components/type/Meta";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { ShowreelPlayer, ShowreelControls } from "@/components/media/ShowreelPlayer";
-import { FullReel } from "@/components/media/FullReel";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,21 +26,11 @@ const DESKTOP_MOTION = "(min-width: 48rem) and (prefers-reduced-motion: no-prefe
  *            stage like a curtain; the reel recedes, dims, and its sound fades out
  * Mobile / reduced motion: no pinning or scrubbing, identity then a 16:9 reel.
  *
- * The hero plays the short ambient loop; "Full reel" opens the long cut with sound
- * (FullReel). On desktop a cue under the window ("Scroll to expand") tells visitors the
- * reel opens on scroll; it fades out as soon as they start.
+ * The hero plays the full reel (muted; Sound turns it on). On desktop a cue under the
+ * window ("Scroll to expand") tells visitors the reel opens on scroll; it fades out as
+ * soon as they start.
  */
-export function HomeHero({
-  name,
-  kicker,
-  reel,
-  fullReel,
-}: {
-  name: string;
-  kicker: string;
-  reel: VideoMedia;
-  fullReel: { media: VideoMedia; length: string };
-}) {
+export function HomeHero({ name, kicker, reel }: { name: string; kicker: string; reel: VideoMedia }) {
   const root = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [video, setVideo] = useState<HTMLVideoElement | null>(null);
@@ -185,10 +174,10 @@ export function HomeHero({
           </div>
         </div>
 
-        <div className="hero-controls absolute right-(--spacing-gutter) bottom-4 z-20 flex gap-2 md:top-[calc(var(--header-h)+1rem)] md:bottom-auto">
-          <ShowreelControls video={video} />
-          <FullReel media={fullReel.media} length={fullReel.length} loop={video} />
-        </div>
+        <ShowreelControls
+          video={video}
+          className="hero-controls absolute right-(--spacing-gutter) bottom-4 z-20 md:top-[calc(var(--header-h)+1rem)] md:bottom-auto"
+        />
       </div>
     </section>
   );
