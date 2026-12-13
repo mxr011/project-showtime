@@ -64,14 +64,18 @@ export const site = {
    */
   showreel: {
     type: "video",
-    src: "/media/showreel/showreel-full-1080.mp4",
+    src: "/media/showreel/showreel-full-1080-v2.mp4",
     mobileSrc: "/media/showreel/showreel-full-960.mp4",
-    poster: "/media/showreel/showreel-full-poster.jpg",
+    poster: "/media/showreel/showreel-full-poster-v2.jpg",
     alt: "Showreel: a montage of selected motion design and animation work",
     width: 1920,
     height: 1080,
     mode: "loop",
   } satisfies VideoMedia,
+
+  /** Seconds into the reel where the homepage starts playing: past the soft opening
+   *  footage, on the first crisp shot (Beats). It still loops through the whole reel. */
+  showreelStart: 5.8,
 
   /** Short silent reel loop in a small window beside the Work page title (tablet and up). */
   workReel: {

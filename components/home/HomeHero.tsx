@@ -8,7 +8,7 @@ import { useGsap } from "@/lib/useGsap";
 import { duration, ease } from "@/lib/motion";
 import { Meta } from "@/components/type/Meta";
 import { SplitReveal } from "@/components/motion/SplitReveal";
-import { ShowreelPlayer, ShowreelControls } from "@/components/media/ShowreelPlayer";
+import { ShowreelPlayer, ShowreelControls, ReelButton } from "@/components/media/ShowreelPlayer";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,17 +28,43 @@ const DESKTOP_MOTION = "(min-width: 48rem) and (prefers-reduced-motion: no-prefe
  *
  * The hero plays the full reel (muted; Sound turns it on). On desktop a cue under the
  * window ("Scroll to expand") tells visitors the reel opens on scroll; it fades out as
- * soon as they start.
+ * soon as they start. "Expand" (desktop + motion, beside Play / Sound) scrolls there for
+ * anyone who doesn't, and fades out once the reel is open.
  */
-export function HomeHero({ name, kicker, reel }: { name: string; kicker: string; reel: VideoMedia }) {
+export function HomeHero({
+  name,
+  kicker,
+  reel,
+  startAt = 0,
+}: {
+  name: string;
+  kicker: string;
+  reel: VideoMedia;
+  /** seconds into the reel to start from (it then loops from the top) */
+  startAt?: number;
+}) {
   const root = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const triggerRef = useRef<ScrollTrigger | null>(null);
   const [video, setVideo] = useState<HTMLVideoElement | null>(null);
 
-  const onElement = useCallback((el: HTMLVideoElement) => {
-    videoRef.current = el;
-    setVideo(el);
-  }, []);
+  const onElement = useCallback(
+    (el: HTMLVideoElement) => {
+      if (startAt && el.currentTime === 0) el.currentTime = startAt;
+      videoRef.current = el;
+      setVideo(el);
+    },
+    [startAt],
+  );
+
+  // Scroll to the middle of the full-bleed hold (open: 0-35%, hold: 35-50% of the range).
+  const expand = () => {
+    const st = triggerRef.current;
+    if (!st) return;
+    window.scrollTo({ top: st.start + (st.end - st.start) * 0.42, behavior: "smooth" });
+    // the button fades out once the reel is open: keep focus on the reel controls
+    (root.current?.querySelector(".hero-controls button") as HTMLButtonElement | null)?.focus({ preventScroll: true });
+  };
 
   useGsap(root, () => {
     const mm = gsap.matchMedia();
@@ -59,6 +85,7 @@ export function HomeHero({ name, kicker, reel }: { name: string; kicker: string;
       const reelEl = q(".hero-reel")[0] as HTMLElement;
       const tc = q(".hero-timecode")[0] as HTMLElement | undefined;
       const cue = q(".hero-cue")[0] as HTMLElement | undefined;
+      const expandBtn = q(".hero-expand")[0] as HTMLElement | undefined;
       if (!stage || !identity || !kicker || !frame || !reelEl) return;
       const GAP = 32;
       const g = { W: 0, H: 0, nameTop: 0, t: 0, r: 0, b: 0, l: 0 };
@@ -77,6 +104,7 @@ export function HomeHero({ name, kicker, reel }: { name: string; kicker: string;
       measure();
       ScrollTrigger.addEventListener("refreshInit", measure);
       gsap.set(frame, { display: "block" });
+      if (expandBtn) gsap.set(expandBtn, { display: "flex" });
 
       const open = { p: 0 };
       const ease2 = gsap.parseEase("power2.inOut");
@@ -89,6 +117,7 @@ export function HomeHero({ name, kicker, reel }: { name: string; kicker: string;
         gsap.set(identity, { y: Math.max(0, g.H - b + GAP - g.nameTop) });
         // the cue has done its job once scrolling starts
         if (cue) gsap.set(cue, { autoAlpha: gsap.utils.clamp(0, 1, 1 - open.p / 0.08) });
+        if (expandBtn) gsap.set(expandBtn, { autoAlpha: gsap.utils.clamp(0, 1, 1 - open.p / 0.5) });
       };
       apply();
       ScrollTrigger.addEventListener("refresh", apply);
@@ -105,7 +134,7 @@ export function HomeHero({ name, kicker, reel }: { name: string; kicker: string;
 
       // Scroll: one scrubbed timeline across the stuck range of the section.
       const fade = { v: 1 };
-      gsap
+      const tl = gsap
         .timeline({
           defaults: { ease: "none" },
           scrollTrigger: { trigger: root.current, start: "top top", end: "bottom bottom", scrub: 0.6 },
@@ -124,7 +153,9 @@ export function HomeHero({ name, kicker, reel }: { name: string; kicker: string;
           },
           0.5,
         );
+      triggerRef.current = tl.scrollTrigger ?? null;
       return () => {
+        triggerRef.current = null;
         ScrollTrigger.removeEventListener("refreshInit", measure);
         ScrollTrigger.removeEventListener("refresh", apply);
         gsap.ticker.remove(tick);
@@ -174,10 +205,17 @@ export function HomeHero({ name, kicker, reel }: { name: string; kicker: string;
           </div>
         </div>
 
-        <ShowreelControls
-          video={video}
-          className="hero-controls absolute right-(--spacing-gutter) bottom-4 z-20 md:top-[calc(var(--header-h)+1rem)] md:bottom-auto"
-        />
+        <div className="hero-controls absolute right-(--spacing-gutter) bottom-4 z-20 flex gap-2 md:top-[calc(var(--header-h)+1rem)] md:bottom-auto">
+          <ShowreelControls video={video} />
+          {/* Shown by the desktop-motion branch only: the expansion exists only there. */}
+          <ReelButton onClick={expand} className="hero-expand hidden">
+            Expand
+            <span className="sr-only"> showreel to full screen</span>
+            <svg aria-hidden="true" viewBox="0 0 10 10" className="size-2.5 fill-none stroke-current stroke-[1.25]">
+              <path d="M1 4V1h3M6 1h3v3M9 6v3H6M4 9H1V6" />
+            </svg>
+          </ReelButton>
+        </div>
       </div>
     </section>
   );

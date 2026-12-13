@@ -24,7 +24,7 @@ export default function HomePage() {
 
   return (
     <>
-      <HomeHero name={site.name} kicker={site.kicker} reel={site.showreel} />
+      <HomeHero name={site.name} kicker={site.kicker} reel={site.showreel} startAt={site.showreelStart} />
 
       <div className="relative z-10 bg-carbon [clip-path:inset(0)] md:-mt-[100svh]">
         {/* The background field again, clipped to this layer: it is opaque so it can cover the reel. */}
